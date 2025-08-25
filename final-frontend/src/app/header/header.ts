@@ -15,37 +15,38 @@ import { AvatarModule } from 'primeng/avatar';
 export class Header {
     items: MenuItem[] | undefined;
 
+    // home and company seem pointless because we dont want ppl going to these pages after login
+    // we'll keep for now, for testing 
     ngOnInit() {
         this.items = [
             {
                 label: 'Home',
                 icon: 'pi pi-home',
+                routerLink: '/'
             },
             {
-                label: 'Projects',
-                icon: 'pi pi-search',
-                badge: '3',
-                items: [
-                    {
-                        label: 'Core',
-                        icon: 'pi pi-bolt',
-                        shortcut: '⌘+S',
-                    },
-                    {
-                        label: 'Blocks',
-                        icon: 'pi pi-server',
-                        shortcut: '⌘+B',
-                    },
-                    {
-                        separator: true,
-                    },
-                    {
-                        label: 'UI Kit',
-                        icon: 'pi pi-pencil',
-                        shortcut: '⌘+U',
-                    },
-                ],
+                label: 'Company',
+                // icon: 'pi pi-home',
+                routerLink: '/select-company'
             },
+            {
+                label: 'Announcements',
+                routerLink: '/announcements'
+            },
+            {
+                label: 'Teams',
+                // icon: 'pi pi-home',
+                routerLink: '/teams'
+            },
+            {
+                label: 'Users',
+                // icon: 'pi pi-home',
+                routerLink: '/users'
+            },
+            {
+                label: 'Logout',
+                icon: 'pi pi-sign-out',
+            }
         ];
     }
 }
