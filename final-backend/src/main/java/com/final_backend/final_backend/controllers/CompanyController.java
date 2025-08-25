@@ -1,3 +1,6 @@
+package com.final_backend.final_backend.controllers;
+
+import com.final_backend.final_backend.services.CompanyService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;

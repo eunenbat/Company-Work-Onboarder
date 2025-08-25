@@ -1,8 +1,12 @@
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.final_backend.final_backend.dtos.ProjectRequestDto;
 import com.final_backend.final_backend.dtos.ProjectResponseDto;
 import com.final_backend.final_backend.services.ProjectService;
 
@@ -16,12 +20,12 @@ public class ProjectController {
   private final ProjectService projectService;
 
   @PostMapping
-  public ProjectResponseDto createProject(@RequestBody CreateProjectRequestDto createProjectRequestDto) {
+  public ProjectResponseDto createProject(@RequestBody ProjectRequestDto createProjectRequestDto) {
     return projectService.createProject(createProjectRequestDto);
   }
 
   @PatchMapping("/@{project}")
-  public ProjectResponseDto updateProject( @PathVariable String project, @RequestBody ProjectRequestDto projectRequestDto) {
-    return projectService.updateProject(project, projectRequestDto);
+  public ProjectResponseDto editProject(@RequestBody ProjectRequestDto projectRequestDto, @PathVariable Long project) {
+    return projectService.editProject(projectRequestDto, project);
   }
 }

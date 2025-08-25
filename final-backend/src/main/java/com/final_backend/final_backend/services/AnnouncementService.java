@@ -5,6 +5,12 @@ package com.final_backend.final_backend.services;
 *
 * */
 
-public interface AnnouncementService {
+import com.final_backend.final_backend.dtos.AnnouncementRequestDto;
+import com.final_backend.final_backend.dtos.AnnouncementResponseDto;
 
+import java.util.List;
+
+public interface AnnouncementService {
+    List<AnnouncementResponseDto> getAnnouncementsByCompany(Long companyId);
+    AnnouncementResponseDto createAnnouncement(AnnouncementRequestDto announcementRequestDto);
 }

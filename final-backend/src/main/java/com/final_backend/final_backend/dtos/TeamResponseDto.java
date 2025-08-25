@@ -1,0 +1,22 @@
+package com.final_backend.final_backend.dtos;
+
+import com.final_backend.final_backend.entities.Company;
+import com.final_backend.final_backend.entities.Project;
+import com.final_backend.final_backend.entities.User;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.List;
+
+@NoArgsConstructor
+@Getter
+@Setter
+public class TeamResponseDto {
+    private Long id;
+    private String name;
+    private String description;
+    private List<Project> projects;
+    private Company company;
+    private List<User> users;
+}
