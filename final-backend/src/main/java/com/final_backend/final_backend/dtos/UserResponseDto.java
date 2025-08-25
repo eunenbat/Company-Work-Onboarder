@@ -24,4 +24,5 @@ public class UserResponseDto {
     private List<Team> teams;
     private List<Announcement> announcements;
     private List<Company> companies;
+    private String person;
 }
