@@ -49,7 +49,6 @@ public class UserServiceImpl implements UserService {
         newUser.setLastName(userRequestDto.getLastName());
         newUser.setEmail(userRequestDto.getEmail());
         newUser.setPassword(userRequestDto.getPassword());
-
         List<Company> companies = new ArrayList<>();
         Optional<Company> tempCompany = companyRepository.findById(userRequestDto.getCompanyId());
         if (tempCompany.isPresent()) {
