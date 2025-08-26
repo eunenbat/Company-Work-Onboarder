@@ -4,7 +4,9 @@
             <h1>User Registry</h1>
             <span>A general view of all your members in your organization</span>
         </div>
+        @if(UserService.isAdmin()) {
         <p-button (click)="show()" label="Add User" />
+        }
     </div>
 
     @if (loading) {

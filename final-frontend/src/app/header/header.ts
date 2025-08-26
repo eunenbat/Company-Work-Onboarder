@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import { MenubarModule } from 'primeng/menubar';
 import { MenuItem, MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
-import { detail, summary } from '@primeuix/themes/aura/toast';
 import User from '../models/user.model';
 import { UserService } from '../user.service';
 

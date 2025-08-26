@@ -19,6 +19,7 @@ import { MessageModule } from 'primeng/message';
 export class Users {
 
     private http = inject(HttpClient);
+    public UserService = inject(UserService)
     ref: DynamicDialogRef | undefined;
     selectedCompany: number | null = null;
     loading: boolean = true;

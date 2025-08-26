@@ -24,6 +24,7 @@ export class Annoucements {
     selectedCompany: number | null = null;
     loading: boolean = true;
     announcements: any[] = [];
+    public UserService = inject(UserService)
 
     constructor(public dialogService: DialogService, public messageService: MessageService, private userService: UserService) { }
 

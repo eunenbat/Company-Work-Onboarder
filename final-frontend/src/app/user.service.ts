@@ -18,10 +18,6 @@ export class UserService {
 
     constructor() { }
 
-    signIn() {
-        // TODO
-    }
-
     updateUser(user: User) {
         this.userSource.next(user)
     }

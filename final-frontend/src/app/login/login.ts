@@ -55,6 +55,7 @@ export class Login {
             reportProgress: true,
             observe: 'events',
         }).subscribe(event => {
+            
             if (event.type === 4 && 'body' in event) {
                 this.userService.updateUser((event as any).body as User);
                 this.router.navigate(['/select-company']);

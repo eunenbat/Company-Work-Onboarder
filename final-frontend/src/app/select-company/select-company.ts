@@ -8,6 +8,7 @@ import Company from '../models/company.model';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
+import User from '../models/user.model';
 
 @Component({
     selector: 'app-select-company',
@@ -19,7 +20,7 @@ export class SelectCompany {
 
     private http = inject(HttpClient);
 
-    loading:boolean = true;
+    loading: boolean = true;
     companies: Company[] = [];
     _selectedCompany: number = 0;
     get selectedCompany() {
@@ -32,13 +33,14 @@ export class SelectCompany {
         this.userService.updateCompany(value);
         this.router.navigate(['/announcements']);
     }
+    currentUser: User | null = null;
 
     constructor(
         private requestService: RequestService,
         private userService: UserService,
         private router: Router
-    ) { 
-        
+    ) {
+
     }
 
     ngOnInit() {
@@ -47,10 +49,22 @@ export class SelectCompany {
             this._selectedCompany = this.userService.getStoredCompanyId();
         }
 
-        this.http.get('http://localhost:8080/company/user/1').subscribe(data => {
-            this.companies = data as Company[];
-            this.loading = false;
-        });
+        // this.userService.currentUser.subscribe(
+        //     user => this.currentUser = user
+        // )
+
+        this.userService.currentUser.subscribe(data => {
+            this.currentUser = data;
+            if (this.currentUser) {
+                this.http.get(`http://localhost:8080/company/user/${this.currentUser.id}`).subscribe(data => {
+                    this.companies = data as Company[];
+                    this.loading = false;
+                });
+            }
+        })
+
+
+
 
         // TODO user service instead, once completed
         // this.requestService.request('http://localhost:8080/company/user/1')

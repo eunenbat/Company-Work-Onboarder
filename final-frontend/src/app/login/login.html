@@ -5,7 +5,9 @@
     </div>
 
     <!-- TODO show if user logged in already -->
-    <p-message *ngIf="false" severity="info" variant="outlined" styleClass="mb-8">You are already logged in</p-message>
+     @if(true){
+         <p-message *ngIf="false" severity="info" variant="outlined" styleClass="mb-8">You are already logged in</p-message>
+     }
     
     <!-- TODO hide if logged in already -->
     <p-card [style]="{ width: '25rem', overflow: 'hidden' }" class="mx-auto">

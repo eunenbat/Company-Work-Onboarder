@@ -21,6 +21,7 @@ import { UserService } from '../user.service';
 export class Teams {
 
     private http = inject(HttpClient);
+    public UserService = inject(UserService)
     ref: DynamicDialogRef | undefined;
     company_id = 1;
     selectedCompany: number | null = null;
