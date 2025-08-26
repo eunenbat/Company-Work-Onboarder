@@ -5,6 +5,7 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { CreateEditProject } from './create-edit-project/create-edit-project';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { UserService } from '../user.service';
 
 @Component({
     selector: 'app-projects',
@@ -14,17 +15,33 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class Projects {
     ref: DynamicDialogRef | undefined;
-    company_id = 1;
-    projectID = 0;
+    team_id = 0;
+    selectedCompany: number | null = null;
 
-    constructor(public dialogService: DialogService, public messageService: MessageService, private route: ActivatedRoute) {
-        this.projectID = this.route.snapshot.params['id'];
+    constructor(
+        public dialogService: DialogService,
+        public messageService: MessageService,
+        private route: ActivatedRoute,
+        private userService: UserService
+    ) {
+        this.team_id = this.route.snapshot.params['id'];
     }
 
-    show() {
+    ngOnInit() {
+        this.userService.selectedCompany.subscribe(
+            company => this.selectedCompany = company
+        )
+    }
+
+    show(project_id?: number) {
+
         this.ref = this.dialogService.open(CreateEditProject, {
-            data: this.company_id,
-            header: 'Create an Project for Team 1',
+            data: {
+                company_id: this.selectedCompany,
+                team_id: this.team_id,
+                project_id: project_id ? project_id : null
+            },
+            header: `${project_id ? 'Edit' : 'Create a'} Project for Team ${this.team_id}`,
             width: '50vw',
             modal: true,
             // example
@@ -38,7 +55,7 @@ export class Projects {
         this.ref.onClose.subscribe((project: CreateEditProject) => {
             if (project) {
                 console.log(project)
-                this.messageService.add({ severity: 'secondary', summary: 'Project Created', detail: "test" });
+                this.messageService.add({ severity: 'secondary', summary: `Project ${project_id ? 'Updated' : 'Created'}`, detail: "test" });
             }
         });
     }

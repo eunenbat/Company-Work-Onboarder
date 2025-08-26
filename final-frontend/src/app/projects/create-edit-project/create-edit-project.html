@@ -1,6 +1,8 @@
 <p>form goes here</p>
 
+<pre>{{receivedData | json}}</pre>
+
 <div class="flex justify-content-between">
-    <p-button (click)="save()" icon="pi pi-check" label="Creare/Edit Project" />
+    <p-button (click)="save()" icon="pi pi-check" [label]="receivedData.project_id ? 'Update Project' : 'Save Project'" />
     <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
 </div>
