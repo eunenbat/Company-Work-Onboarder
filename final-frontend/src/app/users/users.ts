@@ -3,6 +3,7 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Button } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { CreateUser } from './create-user/create-user';
+import { UserService } from '../user.service';
 @Component({
     selector: 'app-users',
     imports: [Button],
@@ -11,13 +12,19 @@ import { CreateUser } from './create-user/create-user';
 })
 export class Users {
     ref: DynamicDialogRef | undefined;
-    company_id = 1;
+    selectedCompany: number | null = null;
 
-    constructor(public dialogService: DialogService, public messageService: MessageService) { }
+    constructor(public dialogService: DialogService, public messageService: MessageService, private userService: UserService) { }
 
+    ngOnInit() {
+        this.userService.selectedCompany.subscribe(
+            company => this.selectedCompany = company
+        )
+    }
+    
     show() {
         this.ref = this.dialogService.open(CreateUser, {
-            data: this.company_id,
+            data: this.selectedCompany,
             header: 'Create User',
             width: '50vw',
             modal: true,

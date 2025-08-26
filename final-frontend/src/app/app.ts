@@ -3,12 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { ButtonModule  } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { Header } from "./header/header";
-import { Login } from "./login/login";
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ButtonModule, CardModule, Header, Login],
+  imports: [RouterOutlet, ButtonModule, CardModule, Header],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

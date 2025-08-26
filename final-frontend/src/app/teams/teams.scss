@@ -1,0 +1,24 @@
+.team-listing {
+    display: grid;
+    grid-gap: 50px;
+    grid-template-columns: repeat(1, 1fr);
+
+    >div {
+        background-color: #FFDB25;
+        color: #141414;
+        padding: 15px;
+    }
+
+    @media (min-width: 1400px) {
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+
+.user {
+    background-color: var(--p-primary-color);
+    color: var(--p-surface-800);
+    padding: 5px 8px;
+    border-radius: var(--p-button-border-radius);
+    margin: 5px;
+}

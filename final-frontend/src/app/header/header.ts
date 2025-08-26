@@ -39,13 +39,6 @@ export class Header {
                 label: 'Teams',
                 // icon: 'pi pi-home',
                 routerLink: '/teams',
-                // TODO: remove later, just for testing
-                items: [
-                    {
-                        label: 'Projects',
-                        routerLink: '/projects'
-                    }
-                ]
             },
             {
                 label: 'Users',

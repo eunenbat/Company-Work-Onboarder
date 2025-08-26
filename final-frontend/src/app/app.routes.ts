@@ -24,7 +24,7 @@ export const routes: Routes = [
         component: Teams
     },
     {
-        path: 'projects',
+        path: 'projects/:id',
         component: Projects
     },
     {
