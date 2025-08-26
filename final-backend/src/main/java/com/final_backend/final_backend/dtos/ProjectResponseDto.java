@@ -17,7 +17,7 @@ import java.util.List;
 public class ProjectResponseDto {
     private String name;
     private String description;
-    private List<Team> teams;
-    private List<Announcement> announcements;
-    private List<Company> companies;
+//    private List<Team> teams;
+//    private List<Announcement> announcements;
+//    private List<Company> companies;
 }

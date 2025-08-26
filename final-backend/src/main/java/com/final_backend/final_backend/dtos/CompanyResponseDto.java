@@ -16,7 +16,7 @@ import java.util.List;
 public class CompanyResponseDto {
     private String name;
     private String description;
-    private List<Announcement> announcements;
-    private List<Team> teams;
-    private List<User> users;
+//    private List<Announcement> announcements;
+//    private List<Team> teams;
+//    private List<User> users;
 }

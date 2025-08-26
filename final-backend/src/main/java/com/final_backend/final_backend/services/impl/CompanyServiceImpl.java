@@ -2,6 +2,7 @@ package com.final_backend.final_backend.services.impl;
 
 import java.util.List;
 
+import com.final_backend.final_backend.dtos.CompanyRequestDto;
 import com.final_backend.final_backend.entities.Company;
 import com.final_backend.final_backend.mappers.CompanyMapper;
 import com.final_backend.final_backend.repositories.CompanyRepository;
@@ -25,5 +26,18 @@ public class CompanyServiceImpl implements CompanyService {
         return companies.stream()
                 .map(companyMapper::entityToDto)
                 .toList();
+    }
+
+    @Override
+    public CompanyResponseDto createCompany(CompanyRequestDto companyRequestDto) {
+        Company company = new Company();
+        company.setName(companyRequestDto.getName());
+        company.setDescription(companyRequestDto.getDescription());
+        return companyMapper.entityToDto(companyRepository.saveAndFlush(company));
+    }
+
+    @Override
+    public List<CompanyResponseDto> getAllCompanies() {
+        return companyMapper.entitiesToDtos(companyRepository.findAll());
     }
 }

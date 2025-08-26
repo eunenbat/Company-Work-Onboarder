@@ -21,7 +21,7 @@ public class ProjectController {
 
   private final ProjectService projectService;
 
-  @GetMapping
+//  @GetMapping
   @PostMapping
   public ProjectResponseDto createProject(@RequestBody ProjectRequestDto createProjectRequestDto) {
     return projectService.createProject(createProjectRequestDto);

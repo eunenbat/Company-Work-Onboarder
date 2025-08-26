@@ -16,7 +16,7 @@ public class TeamResponseDto {
     private Long id;
     private String name;
     private String description;
-    private List<Project> projects;
-    private Company company;
-    private List<User> users;
+//    private List<Project> projects;
+    private CompanyResponseDto company;
+//    private List<User> users;
 }

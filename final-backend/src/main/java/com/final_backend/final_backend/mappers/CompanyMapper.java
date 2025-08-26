@@ -8,7 +8,11 @@ import com.final_backend.final_backend.entities.Company;
 import com.final_backend.final_backend.entities.Project;
 import org.mapstruct.Mapper;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface CompanyMapper {
     CompanyResponseDto entityToDto(Company company);
+
+    List<CompanyResponseDto> entitiesToDtos(List<Company> all);
 }
