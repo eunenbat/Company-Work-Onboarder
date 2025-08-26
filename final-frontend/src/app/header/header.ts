@@ -1,19 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MenubarModule } from 'primeng/menubar';
-import { MenuItem } from 'primeng/api';
-import { BadgeModule } from 'primeng/badge';
-import { AvatarModule } from 'primeng/avatar';
+import { MenuItem, MessageService } from 'primeng/api';
+import { Toast } from 'primeng/toast';
+import { detail, summary } from '@primeuix/themes/aura/toast';
 
 
 @Component({
     selector: 'app-header',
-    imports: [CommonModule, MenubarModule, BadgeModule, AvatarModule],
+    imports: [CommonModule, MenubarModule, Toast],
     templateUrl: './header.html',
     styleUrl: './header.scss'
 })
 export class Header {
     items: MenuItem[] | undefined;
+
+    constructor(private messageService: MessageService) {}
 
     // home and company seem pointless because we dont want ppl going to these pages after login
     // we'll keep for now, for testing 
@@ -36,7 +38,14 @@ export class Header {
             {
                 label: 'Teams',
                 // icon: 'pi pi-home',
-                routerLink: '/teams'
+                routerLink: '/teams',
+                // TODO: remove later, just for testing
+                items: [
+                    {
+                        label: 'Projects',
+                        routerLink: '/projects'
+                    }
+                ]
             },
             {
                 label: 'Users',
@@ -46,6 +55,9 @@ export class Header {
             {
                 label: 'Logout',
                 icon: 'pi pi-sign-out',
+                command: () => {
+                    this.messageService.add({ severity: "secondary", summary: "You have been logged out", detail: "Just kidding. We didn't implement this yet. 😁"});
+                }
             }
         ];
     }

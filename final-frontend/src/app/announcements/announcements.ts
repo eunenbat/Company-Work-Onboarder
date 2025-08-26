@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { CreateAnnouncement } from './create-announcement/create-announcement';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Button } from 'primeng/button';
-import { Toast } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 
 @Component({
     selector: 'app-annoucements',
-    imports: [Button, Toast],
+    imports: [Button],
     templateUrl: './announcements.html',
     styleUrl: './announcements.scss'
 })
@@ -34,6 +33,7 @@ export class Annoucements {
         // this closes the dialog when data come back
         this.ref.onClose.subscribe((announcements: Annoucements) => {
             if (announcements) {
+                console.log(announcements)
                 this.messageService.add({ severity: 'secondary', summary: 'Announcement Created', detail: "test" });
             }
         });
