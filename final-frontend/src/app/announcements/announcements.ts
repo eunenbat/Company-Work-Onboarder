@@ -6,10 +6,11 @@ import { MessageService } from 'primeng/api';
 import { UserService } from '../user.service';
 import { CardModule } from 'primeng/card';
 import { CommonModule } from '@angular/common';
+import { ChipModule } from 'primeng/chip';
 
 @Component({
     selector: 'app-annoucements',
-    imports: [Button, CardModule, CommonModule],
+    imports: [Button, CardModule, CommonModule, ChipModule],
     templateUrl: './announcements.html',
     styleUrl: './announcements.scss'
 })

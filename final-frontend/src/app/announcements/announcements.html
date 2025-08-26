@@ -4,11 +4,14 @@
         <p-button (click)="show()" label="Create Announcement" />
     </div>
     
-    <p-card *ngFor="let _ of [0,1,2,3]; let i = index" header="Simple Card" class="my-3">
+    <p-card *ngFor="let _ of [0,1,2,3]; let i = index" header="Simple Card" class="my-3 border-solid border-50">
         <ng-template #title> 
             <div class="flex justify-content-between text-400">
-                <div>Chris, CEO</div>
-                <div>date</div>
+                <h2 class="my-0">Title</h2>
+                <div class="flex align-items-center">
+                    <p-chip label="Chris, CEO" class="mr-2 text-xs" />
+                    <div class="text-sm">08/26/2025</div>
+                </div>
             </div>
         </ng-template>
         <p class="m-0">
