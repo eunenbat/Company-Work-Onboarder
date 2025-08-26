@@ -17,5 +17,7 @@ public class UserRequestDto {
     private String email;
     private String password;
     private boolean admin;
+    private boolean active;
+    private String status;
     private Long companyId;
 }

@@ -26,6 +26,4 @@ public class AnnouncementController {
     public AnnouncementResponseDto createAnnouncement(@RequestBody AnnouncementRequestDto announcementRequestDto) {
         return announcementService.createAnnouncement(announcementRequestDto);
     }
-
-
 }

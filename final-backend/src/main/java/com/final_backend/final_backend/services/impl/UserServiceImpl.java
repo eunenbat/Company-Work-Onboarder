@@ -40,6 +40,22 @@ public class UserServiceImpl implements UserService {
         return userMapper.entityToDto(optionalUser.get());
 	}
 
+    @Override
+    public List<UserResponseDto> getUsersByCompanyId(Long companyId) {
+        Optional<Company> companyOpt = companyRepository.findById(companyId);
+        if (companyOpt.isEmpty()) {
+            throw new NotFoundException("Company not found.");
+        }
+        List<User> users = userRepository.findByCompanies(companyOpt.get());
+        List<UserResponseDto> userDtos = new ArrayList<>();
+        for (User user : users) {
+            userDtos.add(userMapper.entityToDto(user));
+        }
+
+        return userDtos;
+    }
+
+
 	@Override
 	public UserResponseDto createUser(UserRequestDto userRequestDto) {
 
@@ -49,6 +65,15 @@ public class UserServiceImpl implements UserService {
         newUser.setLastName(userRequestDto.getLastName());
         newUser.setEmail(userRequestDto.getEmail());
         newUser.setPassword(userRequestDto.getPassword());
+        newUser.setActive(true);
+        newUser.setAdmin(userRequestDto.isAdmin());
+//        Set default status
+        String status = userRequestDto.getStatus();
+        if (status == null || status.trim().isEmpty()) {
+            status = "Pending";
+        }
+        newUser.setStatus(status);
+
         List<Company> companies = new ArrayList<>();
         Optional<Company> tempCompany = companyRepository.findById(userRequestDto.getCompanyId());
         if (tempCompany.isPresent()) {

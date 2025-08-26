@@ -11,7 +11,10 @@ package com.final_backend.final_backend.services;
 import com.final_backend.final_backend.dtos.UserRequestDto;
 import com.final_backend.final_backend.dtos.UserResponseDto;
 
+import java.util.List;
+
 public interface UserService {
     UserResponseDto getUserByEmailAndPassword(String username, String password);
     UserResponseDto createUser(UserRequestDto userRequestDto);
+    List<UserResponseDto> getUsersByCompanyId(Long companyId);
 }

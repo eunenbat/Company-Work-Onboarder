@@ -21,7 +21,6 @@ public class UserResponseDto {
     private boolean active;
     private boolean admin;
     private String status;
-
     private List<Team> teams;
     private List<Announcement> announcements;
     private List<Company> companies;

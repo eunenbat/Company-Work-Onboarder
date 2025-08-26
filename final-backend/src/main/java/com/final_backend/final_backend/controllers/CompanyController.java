@@ -18,7 +18,6 @@ import java.util.List;
 @RequestMapping("/company")
 public class CompanyController {
     private final CompanyService companyService;
-
     @GetMapping("/user/{userId}")
     public List<CompanyResponseDto> getCompaniesByUser(@PathVariable Long userId) {
         return companyService.getCompaniesByUser(userId);

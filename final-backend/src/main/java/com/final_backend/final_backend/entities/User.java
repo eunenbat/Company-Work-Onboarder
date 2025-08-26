@@ -22,7 +22,6 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
 //    Not sure which columns to allow to be nullable.
     @Column(nullable = false)
     private String username;
@@ -45,9 +44,6 @@ public class User {
 
     @Column(nullable = false)
     private String status;
-
-
-//    Relationships
 
 //    teams
     @ManyToMany

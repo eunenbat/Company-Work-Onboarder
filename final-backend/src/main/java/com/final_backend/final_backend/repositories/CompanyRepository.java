@@ -10,13 +10,6 @@ import java.util.Optional;
 
 @Repository
 public interface CompanyRepository extends JpaRepository<Company, Long> {
-    List<Company> findAll();
-
+    //    List<Company> findAll();
     List<Company> findByUsers_Id(Long userId);
-
-
-//    List<CompanyResponseDto> findAllCompanyByUserId(Long userId);
-
-    //    Company findByName(String name);
-    // Company findById(Long companyId);
 }

@@ -1,3 +1,5 @@
+package com.final_backend.final_backend.controllers;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,11 +16,12 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/project")
+@RequestMapping("/projects")
 public class ProjectController {
 
   private final ProjectService projectService;
 
+  @GetMapping
   @PostMapping
   public ProjectResponseDto createProject(@RequestBody ProjectRequestDto createProjectRequestDto) {
     return projectService.createProject(createProjectRequestDto);

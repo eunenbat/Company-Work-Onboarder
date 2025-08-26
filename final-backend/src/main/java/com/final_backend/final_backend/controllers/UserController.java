@@ -1,36 +1,34 @@
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+package com.final_backend.final_backend.controllers;
+
+import com.final_backend.final_backend.dtos.UserRequestDto;
+import org.springframework.web.bind.annotation.*;
 
 import com.final_backend.final_backend.dtos.UserResponseDto;
 import com.final_backend.final_backend.services.UserService;
 
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/user")
+@RequestMapping("/users")
 public class UserController {
 
-  private final UserService userService;
+    private final UserService userService;
 
+    @PostMapping("/login")
+    public UserResponseDto login(@RequestBody UserRequestDto userRequestDto) {
+        return userService.getUserByEmailAndPassword(userRequestDto.getEmail(), userRequestDto.getPassword());
+    }
 
-  @GetMapping("/@{username}")
-  public UserResponseDto getUserByUsername(@PathVariable String username) {
-      return null;
-    // return userService.getUserByUsername(username);
-  }
+    @PostMapping
+    public UserResponseDto createUser(@RequestBody UserRequestDto userRequestDto) {
+        return userService.createUser(userRequestDto);
+    }
 
-//   @GetMapping("/@{username}/companies")
-//   public List<CompanyResponseDto> getCompanies(@PathVariable String username) {
-//     return userService.getCompanies(username);
-//   }
-
-//   create new user associated with current user's company
-// 
-//   @PostMapping
-//   public UserResponseDto createUser(@RequestBody CreateUserRequestDto createUserRequestDto) {
-//     return userService.createUser(createUserRequestDto);
-//   }
+    @GetMapping("/by-company/{companyId}")
+    public List<UserResponseDto> getUsersByCompany(@PathVariable Long companyId) {
+        return userService.getUsersByCompanyId(companyId);
+    }
 }

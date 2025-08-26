@@ -7,7 +7,12 @@ import com.final_backend.final_backend.services.TeamService;
 
 import lombok.RequiredArgsConstructor;
 import java.util.List;
+
+import com.final_backend.final_backend.dtos.TeamRequestDto;
 import com.final_backend.final_backend.dtos.TeamResponseDto;
+import com.final_backend.final_backend.entities.Team;
+import java.util.ArrayList;
+import com.final_backend.final_backend.entities.User;
 
 @Service
 @RequiredArgsConstructor
@@ -20,4 +25,17 @@ public class TeamServiceImpl implements TeamService {
     public List<TeamResponseDto> getTeamsByCompanyId(Long companyId) {
         return teamRepository.findTeamsByCompanyId(companyId);
     }
+
+	@Override
+	public TeamResponseDto createTeam(TeamRequestDto teamRequestDto) {
+		Team team = new Team();
+        team.setName(teamRequestDto.getName());
+        team.setDescription(teamRequestDto.getDescription());
+        team.setCompany(teamRequestDto.getCompany());
+        // List<User> users = new ArrayList<>();
+        team.setUsers(teamRequestDto.getUsers());
+
+
+        return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
+	}
 }
