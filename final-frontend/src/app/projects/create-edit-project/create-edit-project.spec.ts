@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Annoucements } from './annoucements';
+import { CreateEditProject } from './create-edit-project';
 
-describe('Annoucements', () => {
-  let component: Annoucements;
-  let fixture: ComponentFixture<Annoucements>;
+describe('CreateEditProject', () => {
+  let component: CreateEditProject;
+  let fixture: ComponentFixture<CreateEditProject>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Annoucements]
+      imports: [CreateEditProject]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Annoucements);
+    fixture = TestBed.createComponent(CreateEditProject);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
