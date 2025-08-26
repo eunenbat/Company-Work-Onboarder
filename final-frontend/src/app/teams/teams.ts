@@ -8,6 +8,9 @@ import { CommonModule } from '@angular/common';
 import { DividerModule } from 'primeng/divider';
 import { ButtonModule } from 'primeng/button';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { UserService } from '../user.service';
 
 @Component({
     selector: 'app-teams',
@@ -17,10 +20,32 @@ import { Router } from '@angular/router';
 })
 export class Teams {
 
+    private http = inject(HttpClient);
     ref: DynamicDialogRef | undefined;
     company_id = 1;
+    selectedCompany: number | null = null;
+    loading: boolean = true;
+    // I know this is bad. I'll fix if there's time
+    teams: any[] = [];
 
-    constructor(public dialogService: DialogService, public messageService: MessageService, private router: Router) { }
+    constructor(
+        public dialogService: DialogService, 
+        public messageService: MessageService, 
+        private router: Router,
+        private userService: UserService
+    ) { }
+
+    ngOnInit() {
+        this.userService.selectedCompany.subscribe(
+            company => this.selectedCompany = company
+        )
+
+        this.http.get(`http://localhost:8080/teams/${this.selectedCompany}`).subscribe(data => {
+            console.log('got teams', data)
+            this.teams = data as any[];
+            this.loading = false;
+        });
+    }
 
     show() {
         this.ref = this.dialogService.open(CreateTeam, {

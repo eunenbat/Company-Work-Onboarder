@@ -6,22 +6,35 @@
 </div>
 
 
+<p *ngIf="loading" class="text-center">
+    <i class="pi pi-spin pi-spinner-dotted" style="font-size: 2rem"></i>
+</p>
+
+
 <div class="container-wide">
     <div class="team-listing">
-        <p-card *ngFor="let _ of [1,2,3,4,5,6]; let i = index" header="Simple Card" (click)="viewProjects(i)" class="border-solid border-50">
+
+        <p-card *ngFor="let item of teams; let i = index" header="Simple Card" (click)="viewProjects(i)"
+            class="border-solid border-50">
             <ng-template #title>
-                <div class="flex justify-content-between text-400">
-                    <div>Team {{i}}</div>
+                <div class="flex justify-content-between text-400 text-sm">
+                    <div>{{item.name}}</div>
                     <div># of Projects: 4</div>
                 </div>
             </ng-template>
             <p-divider />
+            @if (item.description) {
+                <p>{{item.description}}</p>
+            }
             <p class="text-center">Members</p>
             <div class="flex flex-wrap justify-content-around">
-                <div *ngFor="let _ of [1,2,3];let i = index"  class="mb-1 mr-1" class="user">
+                <div *ngFor="let _ of [1,2,3];let i = index" class="mb-1 mr-1" class="user">
                     Firstname L.
                 </div>
             </div>
+
+            <!-- <pre style="overflow:auto">{{item | json}}</pre> -->
         </p-card>
+
     </div>
 </div>
