@@ -3,19 +3,29 @@
         <h1>Announcements</h1>
         <p-button (click)="show()" label="Create Announcement" />
     </div>
+
+    <p *ngIf="loading" class="text-center">
+        <i class="pi pi-spin pi-spinner-dotted" style="font-size: 2rem"></i>
+    </p>
+
+    <p-message *ngIf="!loading && announcements.length == 0" icon="pi pi-bell" severity="contrast" variant="outlined" styleClass="mb-8">
+        <p class="text-3xl my-2">There are no announcements at this time</p>
+    </p-message>
     
-    <p-card *ngFor="let _ of [0,1,2,3]; let i = index" header="Simple Card" class="my-3 border-solid border-50">
-        <ng-template #title> 
-            <div class="flex justify-content-between text-400">
-                <h2 class="my-0">Title</h2>
-                <div class="flex align-items-center">
-                    <p-chip label="Chris, CEO" class="mr-2 text-xs" />
-                    <div class="text-sm">08/26/2025</div>
+    <ng-container *ngIf="!loading">
+        <p-card *ngFor="let item of announcements; let i = index" header="Simple Card" class="my-3 border-solid border-50">
+            <ng-template #title> 
+                <div class="flex justify-content-between text-400">
+                    <h2 class="my-0 text-lg">{{item.title}}</h2>
+                    <div class="flex align-items-center">
+                        <p-chip [label]="`${item.author.firstName} ${item.author.lastName}`" class="mr-2 text-xs" />
+                        <div class="text-sm">{{item.date | date}}</div>
+                    </div>
                 </div>
-            </div>
-        </ng-template>
-        <p class="m-0">
-            Let's make money!
-        </p>
-    </p-card>
+            </ng-template>
+            <p class="my-0">
+                {{item. message}}
+            </p>
+        </p-card>
+    </ng-container>
 </div>

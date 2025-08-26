@@ -7,17 +7,23 @@ import { UserService } from '../user.service';
 import { CardModule } from 'primeng/card';
 import { CommonModule } from '@angular/common';
 import { ChipModule } from 'primeng/chip';
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { MessageModule } from 'primeng/message';
 
 @Component({
     selector: 'app-annoucements',
-    imports: [Button, CardModule, CommonModule, ChipModule],
+    imports: [Button, CardModule, CommonModule, ChipModule, MessageModule],
     templateUrl: './announcements.html',
     styleUrl: './announcements.scss'
 })
 export class Annoucements {
 
+    private http = inject(HttpClient);
     ref: DynamicDialogRef | undefined;
     selectedCompany: number | null = null;
+    loading: boolean = true;
+    announcements: any[] = [];
 
     constructor(public dialogService: DialogService, public messageService: MessageService, private userService: UserService) { }
 
@@ -25,6 +31,11 @@ export class Annoucements {
         this.userService.selectedCompany.subscribe(
             company => this.selectedCompany = company
         )
+
+        this.http.get(`http://localhost:8080/announcements/${this.selectedCompany}`).subscribe(data => {
+            this.announcements = data as any[];
+            this.loading = false;
+        });
     }
 
     show() {

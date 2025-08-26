@@ -8,11 +8,13 @@ import Lara from '@primeuix/themes/lara'
 import Material from '@primeuix/themes/material'
 import { DialogService } from 'primeng/dynamicdialog';
 import { MessageService } from 'primeng/api'
+import { provideHttpClient } from '@angular/common/http';
 
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
     providers: [
+        provideHttpClient(),
         DialogService,
         MessageService,
         provideBrowserGlobalErrorListeners(),

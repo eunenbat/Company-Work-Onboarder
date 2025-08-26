@@ -1,4 +1,8 @@
 <div class="flex flex-column align-items-center justify-content-center mt-8">
     <h1>Select Company</h1>
-    <p-select [options]="companies" [(ngModel)]="selectedCompany" optionLabel="name" placeholder="Select a Company" class="w-full-off md:w-56" />
+    <p-select [loading]="loading" [filter]="true" filterBy="name" [options]="companies" [(ngModel)]="selectedCompany"
+        optionLabel="name" placeholder="Select a Company" />
+
+        <!-- <pre>{{_selectedCompany}}</pre> -->
+        <!-- <pre>{{selectedCompany}}</pre> -->
 </div>

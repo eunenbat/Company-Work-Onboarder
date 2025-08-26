@@ -7,5 +7,5 @@ export default interface User {
     active: boolean,
     admin: boolean,
     status: string,
-    companies: number[]
+    // companies: number[]
 }

@@ -1,34 +1,26 @@
 import { Component } from '@angular/core';
-// import { RequestService } from '../request.service';
+import { RequestService } from '../request.service';
 import { SelectModule } from 'primeng/select';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../user.service';
 import Company from '../models/company.model';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
 
 @Component({
-  selector: 'app-select-company',
-  imports: [CommonModule, SelectModule, FormsModule],
-  templateUrl: './select-company.html',
-  styleUrl: './select-company.scss'
+    selector: 'app-select-company',
+    imports: [CommonModule, SelectModule, FormsModule],
+    templateUrl: './select-company.html',
+    styleUrl: './select-company.scss'
 })
 export class SelectCompany {
 
-    companies: Company[] = [
-        {
-            id: 1,
-            name: "Company A"
-        },
-        {
-            id: 2,
-            name: "Company B"
-        },
-        {
-            id: 3,
-            name: "Company C"
-        },
-    ]
+    private http = inject(HttpClient);
+
+    loading:boolean = true;
+    companies: Company[] = [];
     _selectedCompany: number = 0;
     get selectedCompany() {
         return this._selectedCompany;
@@ -42,13 +34,26 @@ export class SelectCompany {
     }
 
     constructor(
-        // private requestService: RequestService, 
-        private userService: UserService, 
+        private requestService: RequestService,
+        private userService: UserService,
         private router: Router
-    ) {}
+    ) { 
+        
+    }
 
     ngOnInit() {
-        // this.requestService.request('http://localhost/get-companies')
+        //why you no work?
+        if (!this._selectedCompany) {
+            this._selectedCompany = this.userService.getStoredCompanyId();
+        }
+
+        this.http.get('http://localhost:8080/company/user/1').subscribe(data => {
+            this.companies = data as Company[];
+            this.loading = false;
+        });
+
+        // TODO user service instead, once completed
+        // this.requestService.request('http://localhost:8080/company/user/1')
         //     .then(resp => resp.json())
         //     .then(json => {
         //         console.log('Backend responded with', json);
