@@ -4,15 +4,47 @@ import { Button } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { CreateUser } from './create-user/create-user';
 import { UserService } from '../user.service';
+import { TableModule } from 'primeng/table';
+
 @Component({
     selector: 'app-users',
-    imports: [Button],
+    imports: [Button, TableModule],
     templateUrl: './users.html',
     styleUrl: './users.scss'
 })
 export class Users {
     ref: DynamicDialogRef | undefined;
     selectedCompany: number | null = null;
+    users = [
+        {
+            name: "Adam",
+            email: "adam@cooksys.com",
+            active: true,
+            admin: true,
+            status: "joined"
+        },
+        {
+            name: "Erik",
+            email: "erik@cooksys.com",
+            active: true,
+            admin: true,
+            status: "joined"
+        },
+        {
+            name: "Matt",
+            email: "matt@cooksys.com",
+            active: false,
+            admin: false,
+            status: "pending"
+        },
+        {
+            name: "Brandi",
+            email: "brandi@cooksys.com",
+            active: true,
+            admin: false,
+            status: "joined"
+        },
+    ]
 
     constructor(public dialogService: DialogService, public messageService: MessageService, private userService: UserService) { }
 

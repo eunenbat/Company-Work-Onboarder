@@ -6,4 +6,31 @@
         </div>
         <p-button (click)="show()" label="Add User" />
     </div>
+
+    <div class="users-table">
+        <p-table [value]="users" size="large" stripedRows sortField="name">
+            <ng-template #header>
+                <tr>
+                    <th pSortableColumn="name">Name</th>
+                    <th pSortableColumn="email">Email</th>
+                    <th pSortableColumn="active">Active</th>
+                    <th pSortableColumn="admin">Admin</th>
+                    <th pSortableColumn="status">Status</th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-users>
+                <tr>
+                    <td>{{ users.name }}</td>
+                    <td>{{ users.email }}</td>
+                    <td>
+                        <i [class]="users.active ? 'pi pi-check' : 'pi pi-times'" [style]="users.active ? 'color: var(--p-green-500)' : 'color: var(--p-red-500)'"></i>
+                    </td>
+                    <td>
+                        <i [class]="users.admin ? 'pi pi-check' : 'pi pi-times'" [style]="users.admin ? 'color: var(--p-green-500)' : 'color: var(--p-red-500)'"></i>
+                    </td>
+                    <td>{{ users.status }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
 </div>
