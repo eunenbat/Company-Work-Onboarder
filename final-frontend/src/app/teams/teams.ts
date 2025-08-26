@@ -27,6 +27,7 @@ export class Teams {
             data: this.company_id,
             header: 'Create a new Team',
             width: '50vw',
+            modal: true,
             // height: '500px',
             // example
             breakpoints: {
@@ -46,7 +47,6 @@ export class Teams {
 
     viewProjects(team_id: number) {
         console.log(team_id)
-        // TODO set appropriate route with id
         this.router.navigate(['/projects', team_id]);
     }
 }
