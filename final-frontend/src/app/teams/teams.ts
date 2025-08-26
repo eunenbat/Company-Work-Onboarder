@@ -27,7 +27,7 @@ export class Teams {
             data: this.company_id,
             header: 'Create a new Team',
             width: '50vw',
-            modal: true,
+            // height: '500px',
             // example
             breakpoints: {
                 '960px': '75vw',
