@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RequestService } from '../request.service';
+// import { RequestService } from '../request.service';
 import { SelectModule } from 'primeng/select';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,7 +41,11 @@ export class SelectCompany {
         this.router.navigate(['/announcements']);
     }
 
-    constructor(private requestService: RequestService, private userService: UserService, private router: Router) {}
+    constructor(
+        // private requestService: RequestService, 
+        private userService: UserService, 
+        private router: Router
+    ) {}
 
     ngOnInit() {
         // this.requestService.request('http://localhost/get-companies')
