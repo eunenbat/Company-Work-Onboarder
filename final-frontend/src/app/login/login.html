@@ -16,11 +16,11 @@
         </ng-template>
         <div class="card flex flex-column justify-center">
             <p-floatlabel variant="on" class="mb-3">
-                <input type="text" pInputText [(ngModel)]="value" inputId="email" fluid />
+                <input type="text" pInputText [(ngModel)]="email" inputId="email" fluid />
                 <label for="over_label">Email</label>
             </p-floatlabel>
             <p-floatlabel variant="on" class="mb-3">
-                <p-password [(ngModel)]="value" inputId="pass" fluid />
+                <p-password [(ngModel)]="pass" inputId="pass" fluid [feedback]="false"  />
                 <label for="pass">Password</label>
             </p-floatlabel>
         </div>

@@ -15,5 +15,6 @@ import { CommonModule } from '@angular/common';
     styleUrl: './login.scss'
 })
 export class Login {
-    value!: string;
+    email!: string;
+    pass!: string;
 }

@@ -1,4 +1,40 @@
-<p>form goes here</p>
+<div class="formgrid grid">
+    <p-floatlabel variant="on" class="mb-3 col">
+        <input type="text" pInputText [(ngModel)]="first" inputId="text" fluid />
+        <label for="over_label">First Name</label>
+    </p-floatlabel>
+    <p-floatlabel variant="on" class="mb-3 col">
+        <input type="text" pInputText [(ngModel)]="last" inputId="text" fluid />
+        <label for="over_label">Last Name</label>
+    </p-floatlabel>
+</div>
+
+<div class="formgrid grid">
+    <p-floatlabel variant="on" class="mb-3 col">
+        <input type="text" pInputText [(ngModel)]="email" inputId="email" fluid />
+        <label for="over_label">Email</label>
+    </p-floatlabel>
+    <p-floatlabel variant="on" class="mb-3 col">
+        <input type="text" pInputText [(ngModel)]="phone" inputId="phone" fluid />
+        <label for="over_label">Phone</label>
+    </p-floatlabel>
+</div>
+
+<div class="formgrid grid">
+    <p-floatlabel variant="on" class="mb-3 col">
+        <p-password [(ngModel)]="pass" inputId="pass" fluid [feedback]="true" [toggleMask]="true" />
+        <label for="pass">Password</label>
+    </p-floatlabel>
+    <p-floatlabel variant="on" class="mb-3 col">
+        <p-password [(ngModel)]="confirm_pass" inputId="pass2" fluid [feedback]="false" />
+        <label for="pass2">Confirm Password</label>
+    </p-floatlabel>
+</div>
+
+<div class="mb-3 flex align-items-center">
+    <label for="admin" class="mr-2">Is admin?</label>
+    <p-toggleswitch [(ngModel)]="isadmin" inputId="admin" />
+</div>
 
 <div class="flex justify-content-between">
     <p-button (click)="save()" icon="pi pi-check" label="Create User" />
