@@ -23,7 +23,7 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
 //    Get project by name
     Project findByName(String name);
 
-    List<ProjectResponseDto> findAllProjectsByTeamId(Long teamId);
+    List<Project> findAllProjectsByTeamId(Long teamId);
 
     Project findProjectById(Long projectId);
 }

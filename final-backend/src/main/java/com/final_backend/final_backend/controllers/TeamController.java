@@ -26,8 +26,8 @@ public class TeamController {
     private final ProjectService projectService;
 
     @GetMapping("/{teamId}/projects")
-    public List<ProjectResponseDto> getProjectsByTeam(@PathVariable Long teamId) {
-        return projectService.getAllProjectsByTeam(teamId);
+    public List<ProjectResponseDto> getProjectsByTeamId(@PathVariable Long teamId) {
+        return projectService.getAllProjectsByTeamId(teamId);
     }
 
     @GetMapping("/{companyId}")

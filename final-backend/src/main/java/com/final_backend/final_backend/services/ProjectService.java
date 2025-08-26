@@ -16,7 +16,7 @@ import com.final_backend.final_backend.dtos.ProjectResponseDto;
 import java.util.List;
 
 public interface ProjectService {
-    List<ProjectResponseDto> getAllProjectsByTeam(Long teamId);
+    List<ProjectResponseDto> getAllProjectsByTeamId(Long teamId);
     ProjectResponseDto createProject(ProjectRequestDto projectRequestDto);
     ProjectResponseDto editProject(ProjectRequestDto projectRequestDto, Long projectId);
 }

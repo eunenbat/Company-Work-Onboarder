@@ -20,8 +20,8 @@ public class ProjectServiceImpl implements ProjectService {
 	private final ProjectMapper projectMapper;
 
 	@Override
-	public List<ProjectResponseDto> getAllProjectsByTeam(Long teamId) {
-		return projectRepository.findAllProjectsByTeamId(teamId);
+	public List<ProjectResponseDto> getAllProjectsByTeamId(Long teamId) {
+		return projectMapper.entitiesToDtos(projectRepository.findAllProjectsByTeamId(teamId));
 	}
 
 	@Override

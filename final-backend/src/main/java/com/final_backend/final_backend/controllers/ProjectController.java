@@ -14,6 +14,8 @@ import com.final_backend.final_backend.services.ProjectService;
 
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/projects")
@@ -21,7 +23,6 @@ public class ProjectController {
 
   private final ProjectService projectService;
 
-//  @GetMapping
   @PostMapping
   public ProjectResponseDto createProject(@RequestBody ProjectRequestDto createProjectRequestDto) {
     return projectService.createProject(createProjectRequestDto);
@@ -30,5 +31,10 @@ public class ProjectController {
   @PatchMapping("/@{project}")
   public ProjectResponseDto editProject(@RequestBody ProjectRequestDto projectRequestDto, @PathVariable Long project) {
     return projectService.editProject(projectRequestDto, project);
+  }
+
+  @GetMapping("/team/{teamId}")
+  public List<ProjectResponseDto> getProjectsByTeamId(@PathVariable Long teamId) {
+    return projectService.getAllProjectsByTeamId(teamId);
   }
 }
