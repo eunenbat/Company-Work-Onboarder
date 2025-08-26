@@ -30,7 +30,7 @@ public class TeamController {
         return projectService.getAllProjectsByTeam(teamId);
     }
 
-    @GetMapping("{companyId}")
+    @GetMapping("/{companyId}")
     public List<TeamResponseDto> getTeamsByCompanyId(@PathVariable Long companyId) {
         return teamService.getTeamsByCompanyId(companyId);
     }

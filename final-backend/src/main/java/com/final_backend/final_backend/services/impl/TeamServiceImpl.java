@@ -23,7 +23,7 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     public List<TeamResponseDto> getTeamsByCompanyId(Long companyId) {
-        return teamRepository.findTeamsByCompanyId(companyId);
+        return teamMapper.entitiesToDtos(teamRepository.findTeamsByCompanyId(companyId));
     }
 
 	@Override
