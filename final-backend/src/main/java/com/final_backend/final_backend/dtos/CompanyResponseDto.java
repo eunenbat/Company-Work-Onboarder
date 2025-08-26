@@ -14,6 +14,7 @@ import java.util.List;
 @Getter
 @Setter
 public class CompanyResponseDto {
+    private long id;
     private String name;
     private String description;
 //    private List<Announcement> announcements;
