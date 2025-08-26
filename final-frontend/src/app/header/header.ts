@@ -4,6 +4,8 @@ import { MenubarModule } from 'primeng/menubar';
 import { MenuItem, MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { detail, summary } from '@primeuix/themes/aura/toast';
+import User from '../models/user.model';
+import { UserService } from '../user.service';
 
 
 @Component({
@@ -14,8 +16,12 @@ import { detail, summary } from '@primeuix/themes/aura/toast';
 })
 export class Header {
     items: MenuItem[] | undefined;
+    user: User | null = null;
 
-    constructor(private messageService: MessageService) {}
+    constructor(
+        private messageService: MessageService,
+        private userService: UserService
+    ) {}
 
     // home and company seem pointless because we dont want ppl going to these pages after login
     // we'll keep for now, for testing 
@@ -54,5 +60,9 @@ export class Header {
                 }
             }
         ];
+
+         this.userService.currentUser.subscribe(
+            user => this.user = user
+        )
     }
 }

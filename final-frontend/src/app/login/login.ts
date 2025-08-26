@@ -7,6 +7,12 @@ import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { MessageModule } from 'primeng/message';
 import { CommonModule } from '@angular/common';
+import { RequestService } from '../request.service';
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { UserService } from '../user.service';
+import User from '../models/user.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-login',
@@ -15,6 +21,48 @@ import { CommonModule } from '@angular/common';
     styleUrl: './login.scss'
 })
 export class Login {
-    email!: string;
-    pass!: string;
+    private http = inject(HttpClient);
+    loading: boolean = true;
+
+    user = {
+        email: 'admin@example.com',
+        password: 'admin123'
+    };
+
+    constructor(
+        private requestService: RequestService,
+        private userService: UserService,
+        private router: Router
+    ) { }
+
+    ngOnInit() {
+
+        // this.requestService.request('http://localhost:8080/users/login')
+        //     .then(resp => resp.json())
+        //     .then(json => {
+        //         console.log('Backend responded with', json);
+        //     })
+        //     .catch(() => {
+        //         console.log('fire');
+        //     });
+    }
+
+    saveData() {
+        console.log('clicked login')
+        const url = 'http://localhost:8080/users/login'; // Replace with your actual API endpoint
+
+        return this.http.post(url, this.user, {
+            reportProgress: true,
+            observe: 'events',
+        }).subscribe(event => {
+            if (event.type === 4 && 'body' in event) {
+                this.userService.updateUser((event as any).body as User);
+                this.router.navigate(['/select-company']);
+            }
+            console.log('event', event);
+        });
+
+    }
+
+
 }
