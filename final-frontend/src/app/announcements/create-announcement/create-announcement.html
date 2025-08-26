@@ -1,4 +1,11 @@
-<p>form goes here</p>
+<p-floatlabel variant="on" class="mt-2 mb-3">
+    <input type="text" pInputText [(ngModel)]="title" inputId="title" fluid />
+    <label for="title">Title</label>
+</p-floatlabel>
+<p-floatlabel variant="on" class="mb-3">
+    <textarea rows="5" cols="30" pTextarea [(ngModel)]="announcement" inputId="ann" fluid></textarea>
+    <label for="ann">Announcement</label>
+</p-floatlabel>
 
 <div class="flex justify-content-between">
     <p-button (click)="save()" icon="pi pi-check" label="Post Announcement" />
