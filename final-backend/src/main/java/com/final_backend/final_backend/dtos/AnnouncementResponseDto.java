@@ -15,7 +15,6 @@ public class AnnouncementResponseDto {
     private LocalDateTime date;
     private String title;
     private String message;
-
     private Company company;
     private User author;
 }

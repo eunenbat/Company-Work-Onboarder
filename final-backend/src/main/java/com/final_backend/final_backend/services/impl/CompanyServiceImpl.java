@@ -2,6 +2,7 @@ package com.final_backend.final_backend.services.impl;
 
 import java.util.List;
 
+import com.final_backend.final_backend.entities.Company;
 import com.final_backend.final_backend.mappers.CompanyMapper;
 import com.final_backend.final_backend.repositories.CompanyRepository;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,9 @@ public class CompanyServiceImpl implements CompanyService {
 
 	@Override
 	public List<CompanyResponseDto> getCompaniesByUser(Long userId) {
-        return companyRepository.findAllCompanyByUserId(userId);
+        List<Company> companies = companyRepository.findByUsers_Id(userId);
+        return companies.stream()
+                .map(companyMapper::entityToDto)
+                .toList();
     }
 }
