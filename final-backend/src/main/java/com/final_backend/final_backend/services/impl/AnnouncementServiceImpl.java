@@ -22,7 +22,10 @@ public class AnnouncementServiceImpl implements AnnouncementService {
 
 	@Override
 	public List<AnnouncementResponseDto> getAnnouncementsByCompany(Long companyId) {
-		return announcementRepository.findByCompanyId(companyId);
+		List<Announcement> announcements = announcementRepository.findByCompanyId(companyId);
+        return announcements.stream()
+                .map(announcementMapper::entityToDto)
+                .toList();
 	}
 
 	@Override

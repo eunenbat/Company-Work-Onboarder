@@ -153,25 +153,24 @@ public class Seeder implements CommandLineRunner {
     }
 
     private void assignUsersToCompanies(List<User> users, List<Company> companies) {
-        // Assign users to companies in a way that creates realistic relationships
         // User 1 (admin) belongs to all companies
         User admin = users.get(0);
-        admin.setCompanies(new ArrayList<>(companies));
+        admin.setCompanies(new ArrayList<>(companies)); // all companies
         userRepository.save(admin);
 
         // User 2 belongs to first 3 companies
         User user2 = users.get(1);
-        user2.setCompanies(companies.subList(0, 3));
+        user2.setCompanies(new ArrayList<>(companies.subList(0, 3))); // companies 0,1,2
         userRepository.save(user2);
 
         // User 3 belongs to last 3 companies
         User user3 = users.get(2);
-        user3.setCompanies(companies.subList(2, 5));
+        user3.setCompanies(new ArrayList<>(companies.subList(2, 5))); // companies 2,3,4
         userRepository.save(user3);
 
         // User 4 (inactive) belongs to only first company
         User user4 = users.get(3);
-        user4.setCompanies(List.of(companies.get(0)));
+        user4.setCompanies(new ArrayList<>(List.of(companies.get(0)))); // just company 0
         userRepository.save(user4);
 
         System.out.println("Assigned users to companies");

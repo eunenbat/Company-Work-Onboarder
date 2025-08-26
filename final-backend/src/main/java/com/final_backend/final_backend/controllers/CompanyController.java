@@ -11,10 +11,16 @@ import com.final_backend.final_backend.services.UserService;
 
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/company")
 public class CompanyController {
+    private final CompanyService companyService;
 
-  private final CompanyService companyService;
+    @GetMapping("/user/{userId}")
+    public List<CompanyResponseDto> getCompaniesByUser(@PathVariable Long userId) {
+        return companyService.getCompaniesByUser(userId);
+    }
 }
