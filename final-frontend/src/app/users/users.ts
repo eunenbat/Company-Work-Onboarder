@@ -5,10 +5,11 @@ import { MessageService } from 'primeng/api';
 import { CreateUser } from './create-user/create-user';
 import { UserService } from '../user.service';
 import { TableModule } from 'primeng/table';
+import { ChipModule } from 'primeng/chip';
 
 @Component({
     selector: 'app-users',
-    imports: [Button, TableModule],
+    imports: [Button, TableModule, ChipModule],
     templateUrl: './users.html',
     styleUrl: './users.scss'
 })
@@ -45,6 +46,8 @@ export class Users {
             status: "joined"
         },
     ]
+
+    // TODO: implement a copy to clipboard might be nice for the email:     npm install @angular/cdk
 
     constructor(public dialogService: DialogService, public messageService: MessageService, private userService: UserService) { }
 

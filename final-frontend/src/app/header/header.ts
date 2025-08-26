@@ -28,21 +28,22 @@ export class Header {
             },
             {
                 label: 'Company',
-                // icon: 'pi pi-home',
+                icon: 'pi pi-building',
                 routerLink: '/select-company'
             },
             {
                 label: 'Announcements',
+                icon: 'pi pi-megaphone',
                 routerLink: '/announcements'
             },
             {
                 label: 'Teams',
-                // icon: 'pi pi-home',
+                icon: 'pi pi-address-book',
                 routerLink: '/teams',
             },
             {
                 label: 'Users',
-                // icon: 'pi pi-home',
+                icon: 'pi pi-users',
                 routerLink: '/users'
             },
             {

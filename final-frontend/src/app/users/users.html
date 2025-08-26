@@ -28,7 +28,7 @@
                     <td>
                         <i [class]="users.admin ? 'pi pi-check' : 'pi pi-times'" [style]="users.admin ? 'color: var(--p-green-500)' : 'color: var(--p-red-500)'"></i>
                     </td>
-                    <td>{{ users.status }}</td>
+                    <td><p-chip class="uppercase text-xs" label="{{ users.status }}" /></td>
                 </tr>
             </ng-template>
         </p-table>
