@@ -23,9 +23,10 @@ public class CompanyServiceImpl implements CompanyService {
 	@Override
 	public List<CompanyResponseDto> getCompaniesByUser(Long userId) {
         List<Company> companies = companyRepository.findByUsers_Id(userId);
-        return companies.stream()
-                .map(companyMapper::entityToDto)
-                .toList();
+        return companyMapper.entitiesToDtos(companies);
+//        return companies.stream()
+//                .map(companyMapper::entityToDto)
+//                .toList();
     }
 
     @Override

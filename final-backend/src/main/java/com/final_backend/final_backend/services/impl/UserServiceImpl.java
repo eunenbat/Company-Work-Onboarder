@@ -47,12 +47,12 @@ public class UserServiceImpl implements UserService {
             throw new NotFoundException("Company not found.");
         }
         List<User> users = userRepository.findByCompanies(companyOpt.get());
-        List<UserResponseDto> userDtos = new ArrayList<>();
-        for (User user : users) {
-            userDtos.add(userMapper.entityToDto(user));
-        }
+//        List<UserResponseDto> userDtos = new ArrayList<>();
+//        for (User user : users) {
+//            userDtos.add(userMapper.entityToDto(user));
+//        }
 
-        return userDtos;
+        return userMapper.entitiesToDtos(users);
     }
 
 
