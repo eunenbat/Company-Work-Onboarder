@@ -1,5 +1,6 @@
 package com.final_backend.final_backend.services.impl;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import com.final_backend.final_backend.entities.Announcement;
@@ -22,6 +23,7 @@ public class AnnouncementServiceImpl implements AnnouncementService {
 
 	@Override
 	public List<AnnouncementResponseDto> getAnnouncementsByCompany(Long companyId) {
+		// return announcementRepository.findByCompanyId(companyId);
 		List<Announcement> announcements = announcementRepository.findByCompanyId(companyId);
         return announcements.stream()
                 .map(announcementMapper::entityToDto)
@@ -35,6 +37,7 @@ public class AnnouncementServiceImpl implements AnnouncementService {
 		announcement.setMessage(announcementRequestDto.getMessage());
 		announcement.setAuthor(announcementRequestDto.getAuthor());
 		announcement.setCompany(announcementRequestDto.getCompany());
+        announcement.setDate(LocalDateTime.now());
 
 		return announcementMapper.entityToDto(announcementRepository.saveAndFlush(announcement));
 	}
