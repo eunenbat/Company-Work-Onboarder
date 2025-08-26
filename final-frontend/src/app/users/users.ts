@@ -6,46 +6,23 @@ import { CreateUser } from './create-user/create-user';
 import { UserService } from '../user.service';
 import { TableModule } from 'primeng/table';
 import { ChipModule } from 'primeng/chip';
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { MessageModule } from 'primeng/message';
 
 @Component({
     selector: 'app-users',
-    imports: [Button, TableModule, ChipModule],
+    imports: [Button, TableModule, ChipModule, MessageModule],
     templateUrl: './users.html',
     styleUrl: './users.scss'
 })
 export class Users {
+
+    private http = inject(HttpClient);
     ref: DynamicDialogRef | undefined;
     selectedCompany: number | null = null;
-    users = [
-        {
-            name: "Adam",
-            email: "adam@cooksys.com",
-            active: true,
-            admin: true,
-            status: "joined"
-        },
-        {
-            name: "Erik",
-            email: "erik@cooksys.com",
-            active: true,
-            admin: true,
-            status: "joined"
-        },
-        {
-            name: "Matt",
-            email: "matt@cooksys.com",
-            active: false,
-            admin: false,
-            status: "pending"
-        },
-        {
-            name: "Brandi",
-            email: "brandi@cooksys.com",
-            active: true,
-            admin: false,
-            status: "joined"
-        },
-    ]
+    loading: boolean = true;
+    users: any[] = []; // i know. i know.
 
     // TODO: implement a copy to clipboard might be nice for the email:     npm install @angular/cdk
 
@@ -55,6 +32,11 @@ export class Users {
         this.userService.selectedCompany.subscribe(
             company => this.selectedCompany = company
         )
+
+        this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany}`).subscribe(data => {
+            this.users = data as any[];
+            this.loading = false;
+        });
     }
     
     show() {
