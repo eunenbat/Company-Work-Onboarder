@@ -6,6 +6,8 @@ import { CreateEditProject } from './create-edit-project/create-edit-project';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UserService } from '../user.service';
+import { Observable } from 'rxjs';
+
 
 @Component({
     selector: 'app-projects',
@@ -25,6 +27,7 @@ export class Projects {
         private userService: UserService
     ) {
         this.team_id = this.route.snapshot.params['id'];
+
     }
 
     ngOnInit() {
@@ -37,7 +40,8 @@ export class Projects {
 
         this.ref = this.dialogService.open(CreateEditProject, {
             data: {
-                company_id: this.selectedCompany,
+                // get from localstorage. this is so we dont loss the company id when angular refreshes.
+                company_id: this.selectedCompany || this.userService.getStoredCompanyId(),
                 team_id: this.team_id,
                 project_id: project_id ? project_id : null
             },

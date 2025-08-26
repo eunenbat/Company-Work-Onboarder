@@ -8,6 +8,8 @@ import Company from './models/company.model';
 })
 export class UserService {
 
+    private readonly COMPANY_KEY = 'selectedCompanyId';
+
     private userSource = new BehaviorSubject<User | null>(null)
     currentUser = this.userSource.asObservable();
 
@@ -26,10 +28,17 @@ export class UserService {
 
     updateCompany(id: number) {
         this.companySource.next(id)
+        localStorage.setItem(this.COMPANY_KEY, id.toString());
     }
 
     isAdmin() {
         return this.userSource.getValue()?.admin == true;
     }
+
+    getStoredCompanyId(): number {
+        const stored = localStorage.getItem(this.COMPANY_KEY);
+        return stored ? parseInt(stored, 10) : 0;
+    }
+
 
 }
