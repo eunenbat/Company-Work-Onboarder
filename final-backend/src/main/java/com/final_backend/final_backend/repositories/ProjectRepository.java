@@ -1,5 +1,6 @@
 package com.final_backend.final_backend.repositories;
 
+import com.final_backend.final_backend.dtos.ProjectResponseDto;
 import com.final_backend.final_backend.entities.Project;
 import com.final_backend.final_backend.entities.Team;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -21,4 +22,8 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
 
 //    Get project by name
     Project findByName(String name);
+
+    List<ProjectResponseDto> findAllProjectsByTeamId(Long teamId);
+
+    Project findProjectById(Long projectId);
 }

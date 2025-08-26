@@ -2,6 +2,9 @@ package com.final_backend.final_backend.services.impl;
 
 import java.util.List;
 
+import com.final_backend.final_backend.entities.Announcement;
+import com.final_backend.final_backend.mappers.AnnouncementMapper;
+import com.final_backend.final_backend.repositories.AnnouncementRepository;
 import org.springframework.stereotype.Service;
 
 import com.final_backend.final_backend.dtos.AnnouncementRequestDto;
@@ -14,16 +17,23 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AnnouncementServiceImpl implements AnnouncementService {
 
+	private final AnnouncementRepository announcementRepository;
+	private final AnnouncementMapper announcementMapper;
+
 	@Override
 	public List<AnnouncementResponseDto> getAnnouncementsByCompany(Long companyId) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'getAnnouncementsByCompany'");
+		return announcementRepository.findByCompanyId(companyId);
 	}
 
 	@Override
 	public AnnouncementResponseDto createAnnouncement(AnnouncementRequestDto announcementRequestDto) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'createAnnouncement'");
+		Announcement announcement = new Announcement();
+		announcement.setTitle(announcementRequestDto.getTitle());
+		announcement.setMessage(announcementRequestDto.getMessage());
+		announcement.setAuthor(announcementRequestDto.getAuthor());
+		announcement.setCompany(announcementRequestDto.getCompany());
+
+		return announcementMapper.entityToDto(announcementRepository.saveAndFlush(announcement));
 	}
     
 }

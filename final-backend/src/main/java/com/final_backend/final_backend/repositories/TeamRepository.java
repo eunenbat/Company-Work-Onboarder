@@ -1,5 +1,6 @@
 package com.final_backend.final_backend.repositories;
 
+import com.final_backend.final_backend.dtos.TeamResponseDto;
 import com.final_backend.final_backend.entities.Company;
 import com.final_backend.final_backend.entities.Team;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,5 +19,5 @@ public interface TeamRepository extends JpaRepository<Team, Long> {
 //    Find Team by Company
     List<Team> findByCompany(Company company);
 //
-
+    List<TeamResponseDto> findTeamsByCompanyId(Long companyId);
 }

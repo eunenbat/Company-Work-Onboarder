@@ -1,5 +1,6 @@
 package com.final_backend.final_backend.repositories;
 
+import com.final_backend.final_backend.dtos.AnnouncementResponseDto;
 import com.final_backend.final_backend.entities.Announcement;
 import com.final_backend.final_backend.entities.Company;
 import com.final_backend.final_backend.entities.User;
@@ -13,7 +14,7 @@ public interface AnnouncementRepository extends JpaRepository<Announcement, Long
     List<Announcement> findAll();
 
 //    find all announcements by company
-    List<Announcement> findByCompany(Company company);
+    List<AnnouncementResponseDto> findByCompanyId(Long companyId);
 
 
 //    find all announcements by a user

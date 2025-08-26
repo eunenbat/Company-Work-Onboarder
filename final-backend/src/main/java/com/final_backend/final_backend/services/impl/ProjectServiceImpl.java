@@ -1,6 +1,9 @@
 package com.final_backend.final_backend.services.impl;
 import java.util.List;
 
+import com.final_backend.final_backend.entities.Project;
+import com.final_backend.final_backend.mappers.ProjectMapper;
+import com.final_backend.final_backend.repositories.ProjectRepository;
 import org.springframework.stereotype.Service;
 
 import com.final_backend.final_backend.dtos.ProjectRequestDto;
@@ -13,22 +16,34 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProjectServiceImpl implements ProjectService {
 
+	private final ProjectRepository projectRepository;
+	private final ProjectMapper projectMapper;
+
 	@Override
 	public List<ProjectResponseDto> getAllProjectsByTeam(Long teamId) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'getAllProjectsByTeam'");
+		return projectRepository.findAllProjectsByTeamId(teamId);
 	}
 
 	@Override
 	public ProjectResponseDto createProject(ProjectRequestDto projectRequestDto) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'createProject'");
+		Project project = new Project();
+		project.setName(projectRequestDto.getName());
+		project.setDescription(projectRequestDto.getDescription());
+		project.setTeam(projectRequestDto.getTeam());
+		project.setActive(projectRequestDto.isActive());
+
+		return projectMapper.entityToDto(projectRepository.saveAndFlush(project));
 	}
 
 	@Override
 	public ProjectResponseDto editProject(ProjectRequestDto projectRequestDto, Long projectId) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'editProject'");
+		Project project = projectRepository.findProjectById(projectId);
+		project.setName(projectRequestDto.getName());
+		project.setDescription(projectRequestDto.getDescription());
+		project.setTeam(projectRequestDto.getTeam());
+		project.setActive(projectRequestDto.isActive());
+
+		return projectMapper.entityToDto(projectRepository.saveAndFlush(project));
 	}
     
 }

@@ -5,6 +5,7 @@ import com.final_backend.final_backend.entities.User;
 
 import java.util.Optional;
 
+import com.final_backend.final_backend.exceptions.*;
 import org.springframework.stereotype.Service;
 
 import com.final_backend.final_backend.dtos.UserRequestDto;
@@ -14,7 +15,6 @@ import com.final_backend.final_backend.repositories.UserRepository;
 import com.final_backend.final_backend.mappers.UserMapper;
 
 import com.final_backend.final_backend.repositories.CompanyRepository;
-import com.final_backend.exceptions.*;
 
 import lombok.RequiredArgsConstructor;
 
@@ -52,14 +52,13 @@ public class UserServiceImpl implements UserService {
         List<Company> companies = new ArrayList<>();
         Optional<Company> tempCompany = companyRepository.findById(userRequestDto.getCompanyId());
         if (tempCompany.isPresent()) {
-            Company company = tempCompany.get();
             companies.add(tempCompany.get());
         } else {
             throw new NotFoundException("Company not found");
         }
         newUser.setCompanies(companies);
 
-        return userMapper.entityToDto(newUser);
+        return userMapper.entityToDto(userRepository.saveAndFlush(newUser));
 	}
     
 }

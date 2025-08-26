@@ -2,6 +2,8 @@ package com.final_backend.final_backend.services.impl;
 
 import java.util.List;
 
+import com.final_backend.final_backend.mappers.CompanyMapper;
+import com.final_backend.final_backend.repositories.CompanyRepository;
 import org.springframework.stereotype.Service;
 
 import com.final_backend.final_backend.dtos.CompanyResponseDto;
@@ -13,9 +15,11 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CompanyServiceImpl implements CompanyService {
 
+    private final CompanyRepository companyRepository;
+    private final CompanyMapper companyMapper;
+
 	@Override
 	public List<CompanyResponseDto> getCompaniesByUser(Long userId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getCompaniesByUser'");
+        return companyRepository.findAllCompanyByUserId(userId);
     }
 }
