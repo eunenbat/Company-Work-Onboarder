@@ -11,11 +11,11 @@
 
 <div class="formgrid grid">
     <p-floatlabel variant="on" class="mb-3 col">
-        <input type="text" pInputText [(ngModel)]="email" inputId="email" fluid />
+        <input type="email" pInputText [(ngModel)]="email" inputId="email" fluid />
         <label for="over_label">Email</label>
     </p-floatlabel>
     <p-floatlabel variant="on" class="mb-3 col">
-        <input type="text" pInputText [(ngModel)]="phone" inputId="phone" fluid />
+        <p-inputmask mask="(999) 999-9999" [(ngModel)]="phone" inputId="phone" fluid />
         <label for="over_label">Phone</label>
     </p-floatlabel>
 </div>

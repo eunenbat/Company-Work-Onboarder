@@ -6,10 +6,11 @@ import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { InputMaskModule } from 'primeng/inputmask';
 
 @Component({
     selector: 'app-create-user',
-    imports: [Button, PasswordModule, FormsModule, InputTextModule, FloatLabelModule, ToggleSwitchModule],
+    imports: [Button, PasswordModule, FormsModule, InputTextModule, FloatLabelModule, ToggleSwitchModule, InputMaskModule],
     templateUrl: './create-user.html',
     styleUrl: './create-user.scss'
 })
