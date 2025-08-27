@@ -14,7 +14,7 @@ import { HttpClient } from '@angular/common/http';
 export class CreateEditProject {
     form!: FormGroup;
     receivedData: any;
-    apiURL = "http://localhost:8080/projects/"
+    apiURL = "http://localhost:8080/projects"
 
     constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, private fb: FormBuilder, private http: HttpClient) {
     }
@@ -27,8 +27,8 @@ export class CreateEditProject {
             this.form = this.fb.group({
                 name: [''],
                 description: [''],
-                teamId: this.receivedData.team_id,
-                active: [false]
+                teamId: +this.receivedData.team_id,
+                active: this.receivedData.active
             });
             this.form.patchValue({
                 name: this.receivedData.name,
@@ -40,7 +40,7 @@ export class CreateEditProject {
             this.form = this.fb.group({
                 name: [''],
                 description: [''],
-                teamId: this.receivedData.team_id,
+                teamId: +this.receivedData.team_id,
                 active: [false]
             });
         }
@@ -52,21 +52,49 @@ export class CreateEditProject {
         // let temp = "pie"
         let temp;
         if (this.form.valid) {
-            // return this.http.post(this.apiURL, this.form.value);
-            this.http.post(this.apiURL, this.form.value)
-                .subscribe({
-                    next: (res) => {
-                        console.log('Response:', res);
-                        // this.responseData = res;
-                        temp = res;
-                    },
-                    error: (err) => console.error('Error:', err)
-                });
+            if (!this.receivedData.proj_id) {
+                return this.http.post(this.apiURL, this.form.value)
+                    .subscribe({
+                        next: (res) => {
+                            console.log('Response:', res);
+                            // this.responseData = res;
+                            temp = res;
+                        },
+                        error: (err) => console.error('Error:', err)
+                    });
+            } else {
+                return this.http.patch(this.apiURL + '/' + this.receivedData.proj_id, this.form.value)
+                    .subscribe({
+                        next: (res) => {
+                            console.log('Response:', res);
+                            // this.responseData = res;
+                            temp = res;
+                        },
+                        error: (err) => console.error('Error:', err)
+                    });
+            }
+
         }
+        else {
+            return;
+        }
+        // this.ref.onClose.subscribe((user: CreateUser) => {
+        //     if (user) {
+        //         console.log(user)
+        //         this.messageService.add({ severity: 'secondary', summary: 'Complete', detail: "Project successfully created" });
+        //     }
+        // });
         // this.ref.close(temp);
     }
 
     close() {
         this.ref.close();
     }
+
+    // loadUsers() {
+    //     this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
+    //         this.users = data as any[];
+    //         this.loading = false;
+    //     });
+    // }
 }
