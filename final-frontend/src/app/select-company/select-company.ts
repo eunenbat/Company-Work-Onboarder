@@ -8,6 +8,7 @@ import Company from '../models/company.model';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { combineLatest } from 'rxjs';
 import User from '../models/user.model';
 
 @Component({
@@ -22,16 +23,18 @@ export class SelectCompany {
 
     loading: boolean = true;
     companies: Company[] = [];
-    _selectedCompany: number = 0;
+    _selectedCompany: Company | undefined = undefined;
     get selectedCompany() {
         return this._selectedCompany;
     }
-    set selectedCompany(value: number | Company) {
-        if (typeof value === 'object') {
-            value = value.id;
+    set selectedCompany(value: Company | undefined) {
+        if (value) {
+            this.userService.updateCompany(value);
+            this.router.navigate(['/announcements']);
         }
-        this.userService.updateCompany(value);
-        this.router.navigate(['/announcements']);
+        else {
+            this.userService.updateCompany(null);
+        }
     }
     currentUser: User | null = null;
 
@@ -44,27 +47,22 @@ export class SelectCompany {
     }
 
     ngOnInit() {
-        //why you no work?
-        if (!this._selectedCompany) {
-            this._selectedCompany = this.userService.getStoredCompanyId();
-        }
-
-        // this.userService.currentUser.subscribe(
-        //     user => this.currentUser = user
-        // )
-
         this.userService.currentUser.subscribe(data => {
             this.currentUser = data;
             if (this.currentUser) {
+                combineLatest([
+                    this.userService.selectedCompany,
+                    this.http.get(`http://localhost:8080/company/user/${this.currentUser.id}`)
+                ]).subscribe(([selectedCompany, userCompanyData]) => {
+                    this.companies = userCompanyData as Company[];
+                    this._selectedCompany = this.companies.find(item => item.id == selectedCompany?.id);
+                })
                 this.http.get(`http://localhost:8080/company/user/${this.currentUser.id}`).subscribe(data => {
                     this.companies = data as Company[];
                     this.loading = false;
                 });
             }
         })
-
-
-
 
         // TODO user service instead, once completed
         // this.requestService.request('http://localhost:8080/company/user/1')

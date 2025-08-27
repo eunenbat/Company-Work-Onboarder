@@ -5,29 +5,31 @@
     </div>
 
     <!-- TODO show if user logged in already -->
-     @if(true){
-         <p-message *ngIf="false" severity="info" variant="outlined" styleClass="mb-8">You are already logged in</p-message>
+     @if(existingUser){
+         <p-message severity="info" variant="outlined" styleClass="mb-8">You are already logged in</p-message>
      }
     
     <!-- TODO hide if logged in already -->
-    <p-card [style]="{ width: '25rem', overflow: 'hidden' }" class="mx-auto">
-        <ng-template #header>
-            <div class="flex justify-content-center" style="">
-                <img alt="Card" src="folder.svg" style="width: 130px;height:auto; margin: 15px auto 0 ">
-            </div>
-        </ng-template>
-        <div class="card flex flex-column justify-center">
-            <p-floatlabel variant="on" class="mb-3">
-                <input type="text" pInputText [(ngModel)]="user.email" inputId="email" fluid />
-                <label for="email">Email</label>
-            </p-floatlabel>
-            <p-floatlabel variant="on" class="mb-3">
-                <p-password [(ngModel)]="user.password" inputId="pass" fluid [feedback]="false" [toggleMask]="true" />
-                <label for="pass">Password</label>
-            </p-floatlabel>
-        </div>
-        <ng-template #footer>
-            <p-button label="Login" class="w-full" styleClass="w-full" (onClick)="saveData()" />
-        </ng-template>
-    </p-card>
+     @if(!existingUser) {
+         <p-card [style]="{ width: '25rem', overflow: 'hidden' }" class="mx-auto">
+             <ng-template #header>
+                 <div class="flex justify-content-center" style="">
+                     <img alt="Card" src="folder.svg" style="width: 130px;height:auto; margin: 15px auto 0 ">
+                 </div>
+             </ng-template>
+             <div class="card flex flex-column justify-center">
+                 <p-floatlabel variant="on" class="mb-3">
+                     <input type="text" pInputText [(ngModel)]="user.email" inputId="email" fluid />
+                     <label for="email">Email</label>
+                 </p-floatlabel>
+                 <p-floatlabel variant="on" class="mb-3">
+                     <p-password [(ngModel)]="user.password" inputId="pass" fluid [feedback]="false" [toggleMask]="true" />
+                     <label for="pass">Password</label>
+                 </p-floatlabel>
+             </div>
+             <ng-template #footer>
+                 <p-button label="Login" class="w-full" styleClass="w-full" (onClick)="saveData()" />
+             </ng-template>
+         </p-card>
+     }
 </div>

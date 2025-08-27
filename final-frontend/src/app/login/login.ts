@@ -23,7 +23,7 @@ import { Router } from '@angular/router';
 export class Login {
     private http = inject(HttpClient);
     loading: boolean = true;
-
+    existingUser: User | null = null;
     user = {
         email: 'admin@example.com',
         password: 'admin123'
@@ -36,6 +36,10 @@ export class Login {
     ) { }
 
     ngOnInit() {
+
+        this.userService.currentUser.subscribe(
+            user => this.existingUser = user
+        )
 
         // this.requestService.request('http://localhost:8080/users/login')
         //     .then(resp => resp.json())

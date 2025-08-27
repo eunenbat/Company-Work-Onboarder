@@ -8,32 +8,45 @@ import Company from './models/company.model';
 })
 export class UserService {
 
+    private readonly USER_KEY = 'currentUser';
     private readonly COMPANY_KEY = 'selectedCompanyId';
 
     private userSource = new BehaviorSubject<User | null>(null)
     currentUser = this.userSource.asObservable();
 
-    private companySource = new BehaviorSubject<number>(0);
+    private companySource = new BehaviorSubject<Company | null>(null);
     selectedCompany = this.companySource.asObservable();
 
-    constructor() { }
+    constructor() {
+        this.userSource.next(this.getItem(this.USER_KEY));
+        this.companySource.next(this.getItem(this.COMPANY_KEY) || 0);
+    }
 
-    updateUser(user: User) {
+    private getItem(key: string) {
+        let stored = localStorage.getItem(key);
+        return stored
+            ? JSON.parse(stored)
+            : null;
+    }
+
+    private setItem(key: string, value: any) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    updateUser(user: User | null) {
+        this.setItem(this.USER_KEY, user);
         this.userSource.next(user)
     }
 
-    updateCompany(id: number) {
-        this.companySource.next(id)
-        localStorage.setItem(this.COMPANY_KEY, id.toString());
+    updateCompany(company: Company | null) {
+        if (this.companySource.getValue()?.id != company?.id) {
+            this.companySource.next(company)
+            this.setItem(this.COMPANY_KEY, company);
+        }
     }
 
     isAdmin() {
         return this.userSource.getValue()?.admin == true;
-    }
-
-    getStoredCompanyId(): number {
-        const stored = localStorage.getItem(this.COMPANY_KEY);
-        return stored ? parseInt(stored, 10) : 0;
     }
 
 

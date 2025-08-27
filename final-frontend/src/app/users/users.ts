@@ -9,6 +9,7 @@ import { ChipModule } from 'primeng/chip';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { MessageModule } from 'primeng/message';
+import Company from '../models/company.model';
 
 @Component({
     selector: 'app-users',
@@ -21,7 +22,7 @@ export class Users {
     private http = inject(HttpClient);
     public UserService = inject(UserService)
     ref: DynamicDialogRef | undefined;
-    selectedCompany: number | null = null;
+    selectedCompany: Company | null = null;
     loading: boolean = true;
     users: any[] = []; // i know. i know.
 
@@ -31,18 +32,21 @@ export class Users {
 
     ngOnInit() {
         this.userService.selectedCompany.subscribe(
-            company => this.selectedCompany = company
+            company => {
+                this.selectedCompany = company;
+                
+                this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
+                    this.users = data as any[];
+                    this.loading = false;
+                });
+            }
         )
 
-        this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany}`).subscribe(data => {
-            this.users = data as any[];
-            this.loading = false;
-        });
     }
     
     show() {
         this.ref = this.dialogService.open(CreateUser, {
-            data: this.selectedCompany,
+            data: this.selectedCompany?.id,
             header: 'Create User',
             width: '50vw',
             modal: true,

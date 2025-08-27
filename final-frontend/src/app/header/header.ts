@@ -5,6 +5,8 @@ import { MenuItem, MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import User from '../models/user.model';
 import { UserService } from '../user.service';
+import { Router } from '@angular/router';
+import Company from '../models/company.model';
 
 
 @Component({
@@ -16,15 +18,17 @@ import { UserService } from '../user.service';
 export class Header {
     items: MenuItem[] | undefined;
     user: User | null = null;
+    company: Company | null = null;
 
     constructor(
         private messageService: MessageService,
-        private userService: UserService
-    ) {}
+        private userService: UserService,
+        private router: Router
+    ) { 
 
-    // home and company seem pointless because we dont want ppl going to these pages after login
-    // we'll keep for now, for testing 
-    ngOnInit() {
+    }
+
+    buildMenu() {
         this.items = [
             {
                 label: 'Home',
@@ -33,35 +37,54 @@ export class Header {
             },
             {
                 label: 'Company',
+                visible: !!this.user,
                 icon: 'pi pi-building',
                 routerLink: '/select-company'
             },
             {
                 label: 'Announcements',
+                visible: !!(this.user && this.company),
                 icon: 'pi pi-megaphone',
                 routerLink: '/announcements'
             },
             {
                 label: 'Teams',
+                visible: !!(this.user && this.company),
                 icon: 'pi pi-address-book',
                 routerLink: '/teams',
             },
             {
                 label: 'Users',
+                visible: !!(this.user && this.company),
                 icon: 'pi pi-users',
                 routerLink: '/users'
             },
             {
                 label: 'Logout',
+                visible: !!this.user,
                 icon: 'pi pi-sign-out',
                 command: () => {
-                    this.messageService.add({ severity: "secondary", summary: "You have been logged out", detail: "Just kidding. We didn't implement this yet. 😁"});
+                    this.userService.updateUser(null);
+                    this.router.navigate(['/']);
+                    this.messageService.add({ severity: "secondary", summary: "You have been logged out", detail: "bye" });
                 }
             }
         ];
+    }
 
-         this.userService.currentUser.subscribe(
-            user => this.user = user
+    ngOnInit() {
+        this.userService.currentUser.subscribe(
+            user => {
+                this.user = user;
+                this.buildMenu();
+            }
+        );
+
+        this.userService.selectedCompany.subscribe(
+            company => {
+                this.company = company;
+                this.buildMenu();
+            }
         )
     }
 }

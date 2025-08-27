@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { UserService } from '../user.service';
 import { Observable } from 'rxjs';
+import Company from '../models/company.model';
 
 
 @Component({
@@ -18,7 +19,7 @@ import { Observable } from 'rxjs';
 export class Projects {
     ref: DynamicDialogRef | undefined;
     team_id = 0;
-    selectedCompany: number | null = null;
+    selectedCompany: Company | null = null;
 
     constructor(
         public dialogService: DialogService,
@@ -40,8 +41,7 @@ export class Projects {
 
         this.ref = this.dialogService.open(CreateEditProject, {
             data: {
-                // get from localstorage. this is so we dont loss the company id when angular refreshes.
-                company_id: this.selectedCompany || this.userService.getStoredCompanyId(),
+                company_id: this.selectedCompany?.id,
                 team_id: this.team_id,
                 project_id: project_id ? project_id : null
             },

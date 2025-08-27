@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { UserService } from '../user.service';
+import Company from '../models/company.model';
 
 @Component({
     selector: 'app-teams',
@@ -24,7 +25,7 @@ export class Teams {
     public UserService = inject(UserService)
     ref: DynamicDialogRef | undefined;
     company_id = 1;
-    selectedCompany: number | null = null;
+    selectedCompany: Company | null = null;
     loading: boolean = true;
     // I know this is bad. I'll fix if there's time
     teams: any[] = [];
@@ -38,14 +39,17 @@ export class Teams {
 
     ngOnInit() {
         this.userService.selectedCompany.subscribe(
-            company => this.selectedCompany = company
+            company => {
+                this.selectedCompany = company;
+                
+                this.http.get(`http://localhost:8080/teams/${this.selectedCompany?.id}`).subscribe(data => {
+                    console.log('got teams', data)
+                    this.teams = data as any[];
+                    this.loading = false;
+                });
+            }
         )
 
-        this.http.get(`http://localhost:8080/teams/${this.selectedCompany}`).subscribe(data => {
-            console.log('got teams', data)
-            this.teams = data as any[];
-            this.loading = false;
-        });
     }
 
     show() {
