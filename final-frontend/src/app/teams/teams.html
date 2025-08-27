@@ -29,11 +29,11 @@
             <p>{{item.description}}</p>
             }
             <p class="text-center">Members</p>
-            <div class="flex flex-wrap justify-content-around">
-                <div *ngFor="let _ of [1,2,3];let i = index" class="mb-1 mr-1" class="user">
-                    Firstname L.
-                </div>
-            </div>
+        <div class="flex flex-wrap justify-content-around">
+          <div *ngFor="let user of item.users || []" class="mb-1 mr-1 user">
+            {{user.firstName || user.username}} {{user.lastName ? (user.lastName.charAt(0) + '.') : ''}}
+          </div>
+        </div>
 
             <!-- <pre style="overflow:auto">{{item | json}}</pre> -->
         </p-card>
