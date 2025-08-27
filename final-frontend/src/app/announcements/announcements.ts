@@ -33,20 +33,16 @@ export class Annoucements {
         this.userService.selectedCompany.subscribe(
             company => {
                 this.selectedCompany = company;
-
-                this.http.get(`http://localhost:8080/announcements/${this.selectedCompany?.id}`).subscribe(data => {
-                    this.announcements = data as any[];
-                    this.loading = false;
-                });
+                // get announcements on load of component
+                this.loadAnnouncements()
             }
         )
-
     }
 
     show() {
         this.ref = this.dialogService.open(CreateAnnouncement, {
             data: this.selectedCompany?.id,
-            header: 'Create an Announcement',
+            header: 'Create an announcement',
             width: '50vw',
             modal: true,
             // example
@@ -59,9 +55,22 @@ export class Annoucements {
         // this closes the dialog when data come back
         this.ref.onClose.subscribe((announcements: Annoucements) => {
             if (announcements) {
-                console.log(announcements)
-                this.messageService.add({ severity: 'secondary', summary: 'Announcement Created', detail: "test" });
+                // reload announcements now that we've created a new one
+                this.loadAnnouncements()
+                // send a message that the announcement was created successfully
+                this.messageService.add({ 
+                    severity: 'success', 
+                    summary: 'Success', 
+                    detail: "Announcement created" 
+                });
             }
+        });
+    }
+
+    loadAnnouncements() {
+        this.http.get(`http://localhost:8080/announcements/${this.selectedCompany?.id}`).subscribe(data => {
+            this.announcements = data as any[];
+            this.loading = false;
         });
     }
 

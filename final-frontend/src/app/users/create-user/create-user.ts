@@ -11,6 +11,7 @@ import { MessageService } from 'primeng/api';
 import { MessageModule } from 'primeng/message';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { UserService } from '../../user.service';
 
 @Component({
     selector: 'app-create-user',
@@ -30,13 +31,22 @@ export class CreateUser {
     lastName!: string;
     phone: string | null = null;
     isadmin: boolean = false;
-    companyId = 1;
+    companyId: number | null = 0;
     username = ""
 
 
+    constructor(public ref: DynamicDialogRef, 
+        public config: DynamicDialogConfig, 
+        private userService: UserService,
+        private messageServices: MessageService) { }
 
-
-    constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, private messageServices: MessageService) { }
+    ngOnInit() {
+        this.userService.selectedCompany.subscribe(
+            company => {
+                this.companyId = company?.id || null;
+            }
+        )
+    }
 
     save(form: any) {
         const headers = new HttpHeaders({
@@ -49,9 +59,9 @@ export class CreateUser {
 
         if (form.valid) {
             return this.http.post('http://localhost:8080/users', form.form.value, httpOptions)
-            .subscribe({
-                next: (data) => {
-                    this.ref.close(data);
+                .subscribe({
+                    next: (data) => {
+                        this.ref.close(data);
                     },
                     error: (err) => {
                         console.log(err)
