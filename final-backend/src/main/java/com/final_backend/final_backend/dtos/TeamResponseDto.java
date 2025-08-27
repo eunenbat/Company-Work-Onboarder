@@ -16,6 +16,7 @@ public class TeamResponseDto {
     private Long id;
     private String name;
     private String description;
+    private List<UserResponseDto> users;
 //    private List<Project> projects;
     private CompanyResponseDto company;
 //    TODO: TeamResponseDto should also send back number of projects per team

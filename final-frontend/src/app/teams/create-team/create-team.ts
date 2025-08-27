@@ -4,6 +4,9 @@ import { Button } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
 import { ListboxModule } from 'primeng/listbox';
 import { RequestService } from '../../request.service';
+import { UserService } from '../../user.service';
+import Company from '../../models/company.model';
+import { HttpClient } from '@angular/common/http';
 
 
 
@@ -19,9 +22,11 @@ interface Employees {
     styleUrl: './create-team.scss'
 })
 export class CreateTeam {
-    private requestService = inject(RequestService);
+    private http = inject(HttpClient);
+    private userService = inject(UserService);
     employees: Employees[] = [];
     selectedEmployees: Employees[] = [];
+    selectedCompany: Company | null = null;
 
     // Team fields
     name: string = '';
@@ -31,55 +36,67 @@ export class CreateTeam {
     constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) { }
 
     async ngOnInit() {
-        // Get company ID from dialog data
-        const companyId = this.config.data;
-        
-        try {
-            // Fetch employees for this company
-            const resp = await this.requestService.request(`http://localhost:8080/users/by-company/${companyId}`);
-            if (resp.ok) {
-                const data = await resp.json();
+        // Subscribe to the selected company from UserService
+        this.userService.selectedCompany.subscribe(async (company) => {
+            this.selectedCompany = company;
+
+            if (company && company.id) {
+                await this.loadEmployees(company.id);
+            }
+        });
+    }
+
+
+    private loadEmployees(companyId: number) {
+        this.http.get(`http://localhost:8080/users/by-company/${companyId}`).subscribe({
+            next: (data: any) => {
+                console.log('Employee data received:', data); // Debug log
                 this.employees = data.map((user: any) => ({
                     id: user.id,
                     name: `${user.firstName} ${user.lastName}`
                 }));
+                console.log('Mapped employees:', this.employees); // Debug log
+            },
+            error: (err) => {
+                console.error('Failed to load employees', err);
+                // Fallback to hardcoded data for now
+                this.employees = [
+                    { id: 1, name: "Barinibus M." },
+                    { id: 2, name: "Bob D." },
+                    { id: 4, name: "Maximum B." },
+                ];
             }
-        } catch (err) {
-            console.error('Failed to load employees', err);
-            // Fallback to hardcoded data for now
-            this.employees = [
-                { id: 1, name: "Barinibus M." },
-                { id: 2, name: "Bob D." },
-                { id: 4, name: "Maximum B." },
-            ];
-        }
+        });
     }
 
     async save() {
+        if (!this.selectedCompany) {
+            alert('No company selected');
+            return;
+        }
+
+        if (!this.name.trim()) {
+            alert('Please enter a team name');
+            return;
+        }
+
         const payload = {
             name: this.name,
             description: this.description,
-            employeeIds: this.selectedEmployees.map(emp => emp.id),
-            companyId: this.config.data
+            users: this.selectedEmployees.map(emp => emp.id),
+            companyId: this.selectedCompany.id
         };
 
-        try {
-            const resp = await this.requestService.request({
-                url: 'http://localhost:8080/teams',
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            if (resp.ok) {
-                const newTeam = await resp.json();
+        this.http.post('http://localhost:8080/teams', payload).subscribe({
+            next: (newTeam) => {
+                console.log('Team created:', newTeam);
                 this.ref.close(newTeam); // Pass new team back to parent
-            } else {
+            },
+            error: (err) => {
+                console.error('Error creating team:', err);
                 alert('Failed to create team');
             }
-        } catch (err) {
-            alert('Error creating team');
-        }
+        });
     }
 
     close() {

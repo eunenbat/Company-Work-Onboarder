@@ -8,10 +8,10 @@ import org.mapstruct.Mapping;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {UserMapper.class})
 public interface TeamMapper {
     @Mapping(target = "projectCount", expression = "java(team.getProjects() != null ? team.getProjects().size() : 0)")
     TeamResponseDto entityToDto(Team team);
     Team requestDtoToEntity(TeamRequestDto teamRequestDto);
     List<TeamResponseDto> entitiesToDtos(List<Team> teams);
-}
+}   

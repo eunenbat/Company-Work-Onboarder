@@ -54,7 +54,7 @@ export class Teams {
 
     show() {
         this.ref = this.dialogService.open(CreateTeam, {
-            data: this.company_id,
+            data: { companyId: this.selectedCompany?.id},
             header: 'Create a new Team',
             width: '50vw',
             modal: true,
@@ -70,6 +70,7 @@ export class Teams {
         this.ref.onClose.subscribe((team: CreateTeam) => {
             if (team) {
                 console.log(team)
+                this.teams.push(team);
                 this.messageService.add({ severity: 'secondary', summary: 'Team Created', detail: "test" });
             }
         });

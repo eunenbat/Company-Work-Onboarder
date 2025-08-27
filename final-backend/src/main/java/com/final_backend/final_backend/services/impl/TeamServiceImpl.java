@@ -1,6 +1,9 @@
 package com.final_backend.final_backend.services.impl;
 import com.final_backend.final_backend.mappers.TeamMapper;
+import com.final_backend.final_backend.repositories.CompanyRepository;
 import com.final_backend.final_backend.repositories.TeamRepository;
+import com.final_backend.final_backend.repositories.UserRepository;
+
 import org.springframework.stereotype.Service;
 
 import com.final_backend.final_backend.services.TeamService;
@@ -10,6 +13,7 @@ import java.util.List;
 
 import com.final_backend.final_backend.dtos.TeamRequestDto;
 import com.final_backend.final_backend.dtos.TeamResponseDto;
+import com.final_backend.final_backend.entities.Company;
 import com.final_backend.final_backend.entities.Team;
 import java.util.ArrayList;
 import com.final_backend.final_backend.entities.User;
@@ -20,6 +24,8 @@ public class TeamServiceImpl implements TeamService {
 
     private final TeamRepository teamRepository;
     private final TeamMapper teamMapper;
+    private final CompanyRepository companyRepository;
+    private final UserRepository userRepository;
 
     @Override
     public List<TeamResponseDto> getTeamsByCompanyId(Long companyId) {
@@ -28,12 +34,15 @@ public class TeamServiceImpl implements TeamService {
 
 	@Override
 	public TeamResponseDto createTeam(TeamRequestDto teamRequestDto) {
+        Company company = companyRepository.findById(teamRequestDto.getCompanyId())
+            .orElseThrow(() -> new RuntimeException("Company not found"));
 		Team team = new Team();
         team.setName(teamRequestDto.getName());
         team.setDescription(teamRequestDto.getDescription());
-        team.setCompany(teamRequestDto.getCompany());
+        team.setCompany(company);
         // List<User> users = new ArrayList<>();
-        team.setUsers(teamRequestDto.getUsers());
+        List<User> users = userRepository.findAllById(teamRequestDto.getUsers());
+        team.setUsers(users);
 
 
         return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
