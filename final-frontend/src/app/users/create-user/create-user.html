@@ -2,8 +2,8 @@
     <div class="formgrid grid mt-3">
         <div class="mb-3 col">
             <p-floatlabel variant="on">
-                <label for="over_label">First Name</label>
-                <input #first="ngModel" type="text" required pInputText [(ngModel)]="firstName" inputId="text" fluid
+                <label for="firstname">First Name</label>
+                <input #first="ngModel" type="text" required pInputText [(ngModel)]="firstName" inputId="firstname" fluid
                     autofocus name="firstName" />
             </p-floatlabel>
             @if (first.invalid && (first.touched || createUser.submitted)) {
@@ -13,8 +13,8 @@
         </div>
         <div class="mb-3 col">
             <p-floatlabel variant="on">
-                <label for="over_label">Last Name</label>
-                <input #last="ngModel" type="text" required pInputText [(ngModel)]="lastName" inputId="text" fluid
+                <label for="lastname">Last Name</label>
+                <input #last="ngModel" type="text" required pInputText [(ngModel)]="lastName" inputId="lastname" fluid
                     name="lastName" />
             </p-floatlabel>
             @if (last.invalid && (last.touched || createUser.submitted)) {
@@ -29,7 +29,7 @@
             <p-floatlabel variant="on">
                 <input #emailEl="ngModel" type="email" pInputText required [(ngModel)]="email" inputId="email" fluid
                     name="email" />
-                <label for="over_label">Email</label>
+                <label for="email">Email</label>
             </p-floatlabel>
             @if (emailEl.invalid && (emailEl.touched || createUser.submitted)) {
             <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
@@ -40,7 +40,7 @@
             <p-floatlabel variant="on">
                 <p-inputmask #phoneEl="ngModel" mask="(999) 999-9999" [(ngModel)]="phone" inputId="phone" fluid
                     name="phone" />
-                <label for="over_label">Phone</label>
+                <label for="phone">Phone</label>
             </p-floatlabel>
             <!-- @if (last.invalid && (last.touched || createUser.submitted)) {
             <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
