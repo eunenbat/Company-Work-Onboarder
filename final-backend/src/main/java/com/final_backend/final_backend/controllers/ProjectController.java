@@ -28,7 +28,7 @@ public class ProjectController {
     return projectService.createProject(createProjectRequestDto);
   }
 
-  @PatchMapping("/@{project}")
+  @PatchMapping("/{project}")
   public ProjectResponseDto editProject(@RequestBody ProjectRequestDto projectRequestDto, @PathVariable Long project) {
     return projectService.editProject(projectRequestDto, project);
   }

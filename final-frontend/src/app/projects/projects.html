@@ -1,19 +1,40 @@
 <div class="container">
-    <div class="flex flex-column mb-6 text-center">
-        <h1>Projects for Team {{team_id}}</h1>
-        <p-button (click)="show()" label="Create Project" />
-    </div>
+  <div class="flex flex-column mb-6 text-center">
+    <h1>Projects for Team {{ team_id }}</h1>
+    <p-button (click)="show()" label="Create Project" />
+  </div>
 
-    <div class="">
-        <div *ngFor="let _ of [1,2,3,4,5]; let i = index" class="border-top-1 py-3 border-50">
-            <div class="flex justify-content-between align-items-center">
-                <h2 class="my-2">Project {{_}}</h2>
-                <div class="status">Active</div>
-            </div>
-            <div class="flex align-items-center justify-content-between">
-                <span>Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
-                <p-button size="small" icon="pi pi-pencil" severity="secondary" [rounded]="true" (click)="show(_)" />
-            </div>
+  <div class="">
+    <div *ngIf="teamProjects">
+      <div
+        *ngFor="let proj of teamProjects; let idx = index"
+        class="border-top-1 py-3 border-50"
+      >
+        <div class="flex justify-content-between align-items-center">
+          <h2 class="my-2">{{ proj.name }}</h2>
+          <div class="status" [ngClass]="{ 'active': proj.active, 'inactive': !proj.active }">{{ proj.active ? "Active" : "Not Active" }}</div>
         </div>
+        <div class="flex align-items-center justify-content-between">
+          <span>{{ proj.description }}</span>
+          <p-button
+            size="small"
+            icon="pi pi-pencil"
+            severity="secondary"
+            [rounded]="true"
+            (click)="show(idx+1)"
+          />
+        </div>
+        <!-- (click)="show(_)" -->
+      </div>
     </div>
+    <!-- <div
+      *ngFor="let _ of [1, 2, 3, 4, 5]; let i = index"
+      class="border-top-1 py-3 border-50"
+    >
+      <div class="flex justify-content-between align-items-center">
+        <h2 class="my-2">Project {{ _ }}</h2>
+        <div class="status">Active</div>
+      </div>
+    </div> -->
+  </div>
 </div>

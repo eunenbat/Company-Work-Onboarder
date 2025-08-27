@@ -13,6 +13,6 @@ import lombok.Setter;
 public class ProjectRequestDto {
     private String name;
     private String description;
-    private Team team;
+    private Long teamId;
     private boolean active;
 }

@@ -8,7 +8,13 @@ import { ActivatedRoute } from '@angular/router';
 import { UserService } from '../user.service';
 import { Observable } from 'rxjs';
 import Company from '../models/company.model';
+import { HttpClient } from '@angular/common/http';
 
+interface TeamProjects {
+    description: string,
+    name: string,
+    active: boolean
+}
 
 @Component({
     selector: 'app-projects',
@@ -20,14 +26,24 @@ export class Projects {
     ref: DynamicDialogRef | undefined;
     team_id = 0;
     selectedCompany: Company | null = null;
+    apiURL = "http://localhost:8080/projects/"
+    teamProjects?: TeamProjects[];
+
 
     constructor(
         public dialogService: DialogService,
         public messageService: MessageService,
         private route: ActivatedRoute,
-        private userService: UserService
+        private userService: UserService,
+        private http: HttpClient
     ) {
         this.team_id = this.route.snapshot.params['id'];
+        if (this.team_id) {
+            this.http.get<TeamProjects[]>(this.apiURL + "team/" + this.team_id).subscribe(data => {
+                this.teamProjects = data;
+                // console.log(this.teamProjects);
+            })
+        }
 
     }
 
@@ -38,14 +54,27 @@ export class Projects {
     }
 
     show(project_id?: number) {
+        console.log(project_id)
 
         this.ref = this.dialogService.open(CreateEditProject, {
             data: {
-                company_id: this.selectedCompany?.id,
+                proj_id: project_id,
                 team_id: this.team_id,
-                project_id: project_id ? project_id : null
+                ...(project_id !== undefined && this.teamProjects ? this.teamProjects[project_id] : {
+                    // name: String,
+                    // description: String,
+                    // team: String,
+                    // active: Boolean,
+                }),
+                // ...this.teamProjects
             },
-            header: `${project_id ? 'Edit' : 'Create a'} Project for Team ${this.team_id}`,
+
+            // data: {
+            //     company_id: this.selectedCompany?.id,
+            //     team_id: this.team_id,
+            //     project_id: project_id ? project_id : null
+            // },
+            header: `${project_id ? 'Edit Project ' + project_id : 'Create a Project'} for Team ${this.team_id}`,
             width: '50vw',
             modal: true,
             // example
@@ -58,7 +87,7 @@ export class Projects {
         // this closes the dialog when data come back
         this.ref.onClose.subscribe((project: CreateEditProject) => {
             if (project) {
-                console.log(project)
+                // console.log("onClose: " + project)
                 this.messageService.add({ severity: 'secondary', summary: `Project ${project_id ? 'Updated' : 'Created'}`, detail: "test" });
             }
         });

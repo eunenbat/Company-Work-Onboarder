@@ -31,6 +31,7 @@ export class CreateUser {
     phone: string | null = null;
     isadmin: boolean = false;
     companyId = 1;
+    username = ""
 
 
 
@@ -40,7 +41,6 @@ export class CreateUser {
     save(form: any) {
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
-            "Accept": "*/*"
         });
 
         const httpOptions = {
@@ -48,14 +48,10 @@ export class CreateUser {
         };
 
         if (form.valid) {
-            console.log('form is valid', form.form.value)
-            
-            return this.http.post('localhost:8080/users', form.form.value, httpOptions)
+            return this.http.post('http://localhost:8080/users', form.form.value, httpOptions)
             .subscribe({
                 next: (data) => {
-                    console.log('got user back', data)
-                    // TODO: cannot continue until CORS is fixed
-                    // this.ref.close(data);
+                    this.ref.close(data);
                     },
                     error: (err) => {
                         console.log(err)
