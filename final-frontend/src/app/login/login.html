@@ -5,7 +5,10 @@
     </div>
 
     @if(existingUser){
-    <p-message severity="info" variant="outlined" styleClass="mb-8">You are already logged in</p-message>
+        <div class="text-center" style="max-width: 300px; margin: 0 auto;">
+            <p-message severity="contrast" variant="outlined" styleClass="mb-4" icon="pi pi-exclamation-circle" size="large">You are already logged in</p-message>
+            <p-button label="Logout?" (onClick)="UserService.logOut()"/>
+        </div>
     }
 
     @if(!existingUser) {
