@@ -1,8 +1,50 @@
-<p>form goes here</p>
+<!-- <p>form goes here</p> -->
 
-<pre>{{receivedData | json}}</pre>
-
-<div class="flex justify-content-between">
-    <p-button (click)="save()" icon="pi pi-check" [label]="receivedData.project_id ? 'Update Project' : 'Save Project'" />
+<!-- <pre>{{ receivedData | json }}</pre> -->
+<!-- [formGroup]="form" -->
+<form
+  class="create-edit-form"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  *ngIf="receivedData.proj_id"
+>
+  <input formControlName="name" placeholder="Name" />
+  <textarea formControlName="description" placeholder="Description"></textarea>
+  <span>Active: <input type="checkbox" formControlName="active" /></span>
+  <div class="flex justify-content-between">
+    <p-button
+      (click)="save()"
+      icon="pi pi-check"
+      [label]="receivedData.proj_id ? 'Update Project' : 'Save Project'"
+    />
     <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
-</div>
+  </div>
+</form>
+
+<form
+  class="create-edit-form"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  *ngIf="!receivedData.proj_id"
+>
+  <input formControlName="name" placeholder="Name" />
+  <input formControlName="teamId" placeholder="Team" />
+  <textarea formControlName="description" placeholder="Description"></textarea>
+  <span>Active: <input type="checkbox" formControlName="active" /></span>
+  <div class="flex justify-content-between">
+    <p-button
+      (click)="save()"
+      icon="pi pi-check"
+      [label]="receivedData.proj_id ? 'Update Project' : 'Save Project'"
+    />
+    <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
+  </div>
+</form>
+<!-- <div class="flex justify-content-between">
+  <p-button
+    (click)="save()"
+    icon="pi pi-check"
+    [label]="receivedData.project_id ? 'Update Project' : 'Save Project'"
+  />
+  <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
+</div> -->
