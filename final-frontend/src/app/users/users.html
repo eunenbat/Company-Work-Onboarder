@@ -23,10 +23,24 @@
 
     @if (!loading && users.length) {
     <div class="users-table">
-        <p-table [value]="users" size="large" stripedRows sortField="name">
+        <p-table #usersTable [value]="users" size="large" stripedRows sortField="name" [paginator]="true" [rows]="8"
+            [globalFilterFields]="['firstName', 'lastName', 'email', 'admin']">
+            <ng-template #caption>
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-search"></i>
+                    </p-inputgroup-addon>
+                    <input pInputText (input)="usersTable.filterGlobal($event.target.value, 'contains')"
+                        placeholder="Search" type="text" />
+                    <p-inputgroup-addon>
+                        <p-button icon="pi pi-times" severity="secondary" variant="text" (click)="clear(usersTable)" />
+                    </p-inputgroup-addon>
+                </p-inputgroup>
+            </ng-template>
             <ng-template #header>
                 <tr>
-                    <th pSortableColumn="name">Name</th>
+                    <th pSortableColumn="name">Name <p-columnFilter type="text" field="name" display="menu"
+                            class="ml-auto" /></th>
                     <th pSortableColumn="email">Email</th>
                     <th pSortableColumn="active">Active</th>
                     <th pSortableColumn="admin">Admin</th>
@@ -46,6 +60,11 @@
                             [style]="users.admin ? 'color: var(--p-green-500)' : 'color: var(--p-red-500)'"></i>
                     </td>
                     <td><p-chip class="uppercase text-xs" label="{{ users.status }}" /></td>
+                </tr>
+            </ng-template>
+            <ng-template #emptymessage>
+                <tr>
+                    <td colspan="6">No users found.</td>
                 </tr>
             </ng-template>
         </p-table>

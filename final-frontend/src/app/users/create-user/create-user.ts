@@ -48,13 +48,10 @@ export class CreateUser {
         };
 
         if (form.valid) {
-            console.log('form is valid', form.form.value)
-            
             return this.http.post('http://localhost:8080/users', form.form.value, httpOptions)
             .subscribe({
                 next: (data) => {
-                    console.log('got user back', data)
-                    // this.ref.close(data);
+                    this.ref.close(data);
                     },
                     error: (err) => {
                         console.log(err)

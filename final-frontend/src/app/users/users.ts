@@ -4,16 +4,18 @@ import { Button } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { CreateUser } from './create-user/create-user';
 import { UserService } from '../user.service';
-import { TableModule } from 'primeng/table';
+import { Table, TableModule } from 'primeng/table';
 import { ChipModule } from 'primeng/chip';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { MessageModule } from 'primeng/message';
 import Company from '../models/company.model';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 
 @Component({
     selector: 'app-users',
-    imports: [Button, TableModule, ChipModule, MessageModule],
+    imports: [Button, InputGroupModule,InputGroupAddonModule, TableModule, ChipModule, MessageModule],
     templateUrl: './users.html',
     styleUrl: './users.scss'
 })
@@ -25,6 +27,7 @@ export class Users {
     selectedCompany: Company | null = null;
     loading: boolean = true;
     users: any[] = []; // i know. i know.
+    searchValue: string | undefined;
 
     // TODO: implement a copy to clipboard might be nice for the email:     npm install @angular/cdk
 
@@ -39,6 +42,11 @@ export class Users {
             }
         )
 
+    }
+
+    clear(table: Table) {
+        table.clear();
+        this.searchValue = ''
     }
     
     show() {
@@ -57,8 +65,12 @@ export class Users {
         // this closes the dialog when data come back
         this.ref.onClose.subscribe((user: CreateUser) => {
             if (user) {
-                console.log(user)
-                this.messageService.add({ severity: 'secondary', summary: 'Complete', detail: "User successfully created" });
+                this.loadUsers();
+                this.messageService.add({ 
+                    severity: 'success', 
+                    summary: 'Complete', 
+                    detail: "User successfully created" 
+                });
             }
         });
     }
