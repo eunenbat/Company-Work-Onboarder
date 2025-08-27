@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import User from './models/user.model'
 import Company from './models/company.model';
+import { MessageService } from 'primeng/api';
+import { Router } from '@angular/router';
 
 @Injectable({
     providedIn: 'root'
@@ -17,7 +19,7 @@ export class UserService {
     private companySource = new BehaviorSubject<Company | null>(null);
     selectedCompany = this.companySource.asObservable();
 
-    constructor() {
+    constructor(private messageService: MessageService, private router: Router) {
         this.userSource.next(this.getItem(this.USER_KEY));
         this.companySource.next(this.getItem(this.COMPANY_KEY) || 0);
     }
@@ -47,6 +49,13 @@ export class UserService {
 
     isAdmin() {
         return this.userSource.getValue()?.admin == true;
+    }
+
+    logOut() {
+        this.updateUser(null);
+        this.updateCompany(null);
+        this.router.navigate(['/']);
+        this.messageService.add({ severity: "secondary", summary: "You have been logged out", detail: "BYE!" });
     }
 
 

@@ -21,6 +21,7 @@ import { Router } from '@angular/router';
 })
 export class Login {
     private http = inject(HttpClient);
+    public UserService = inject(UserService)
     loading: boolean = true;
     existingUser: User | null = null;
     user = {
