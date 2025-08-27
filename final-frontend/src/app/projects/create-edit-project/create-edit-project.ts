@@ -4,10 +4,17 @@ import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { JsonPipe, CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+// import { InputGroupModule } from 'primeng/inputgroup';
+// import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { InputTextModule } from 'primeng/inputtext';
+import { FloatLabelModule } from 'primeng/floatlabel';
+import { TextareaModule } from 'primeng/textarea';
+import { CheckboxModule } from 'primeng/checkbox';
+import { MessageModule } from 'primeng/message';
 
 @Component({
     selector: 'app-create-edit-project',
-    imports: [Button, ReactiveFormsModule, CommonModule],
+    imports: [Button, ReactiveFormsModule, CommonModule, InputTextModule, FloatLabelModule, TextareaModule, CheckboxModule, MessageModule],
     templateUrl: './create-edit-project.html',
     styleUrl: './create-edit-project.scss'
 })
@@ -23,27 +30,42 @@ export class CreateEditProject {
         // this.form = this.fb.group({ name: [''] });
         this.receivedData = this.config.data;
         console.log(this.receivedData);
+        this.form = this.fb.group({
+            name: ['', Validators.required],
+            description: ['', Validators.required],
+            teamId: +this.receivedData.team_id,
+            active: [false]
+        });
         if (this.receivedData.proj_id) {
-            this.form = this.fb.group({
-                name: [''],
-                description: [''],
-                teamId: +this.receivedData.team_id,
-                active: this.receivedData.active
-            });
             this.form.patchValue({
                 name: this.receivedData.name,
                 description: this.receivedData.description,
                 active: this.receivedData.active
             });
         }
-        else {
-            this.form = this.fb.group({
-                name: [''],
-                description: [''],
-                teamId: +this.receivedData.team_id,
-                active: [false]
-            });
-        }
+
+
+        // if (this.receivedData.proj_id) {
+        //     this.form = this.fb.group({
+        //         name: ['', Validators.required],
+        //         description: ['', Validators.required],
+        //         teamId: +this.receivedData.team_id,
+        //         active: this.receivedData.active
+        //     });
+        //     this.form.patchValue({
+        //         name: this.receivedData.name,
+        //         description: this.receivedData.description,
+        //         active: this.receivedData.active
+        //     });
+        // }
+        // else {
+        //     this.form = this.fb.group({
+        //         name: ['', Validators.required],
+        //         description: ['', Validators.required],
+        //         teamId: +this.receivedData.team_id,
+        //         active: [false]
+        //     });
+        // }
     }
 
     save() {
@@ -57,7 +79,7 @@ export class CreateEditProject {
                     .subscribe({
                         next: (res) => {
                             console.log('Response:', res);
-                            // this.responseData = res;
+                            
                             temp = res;
                             this.ref.close(res);
                         },
@@ -68,7 +90,7 @@ export class CreateEditProject {
                     .subscribe({
                         next: (res) => {
                             console.log('Response:', res);
-                            // this.responseData = res;
+                            
                             temp = res;
                             this.ref.close(res);
                         },
@@ -80,23 +102,9 @@ export class CreateEditProject {
         else {
             return;
         }
-        // this.ref.onClose.subscribe((user: CreateUser) => {
-        //     if (user) {
-        //         console.log(user)
-        //         this.messageService.add({ severity: 'secondary', summary: 'Complete', detail: "Project successfully created" });
-        //     }
-        // });
-        // this.ref.close(temp);
     }
 
     close() {
         this.ref.close();
     }
-
-    // loadUsers() {
-    //     this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
-    //         this.users = data as any[];
-    //         this.loading = false;
-    //     });
-    // }
 }
