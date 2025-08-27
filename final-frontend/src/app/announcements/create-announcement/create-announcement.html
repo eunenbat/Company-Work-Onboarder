@@ -1,13 +1,30 @@
-<p-floatlabel variant="on" class="mt-2 mb-3">
-    <input type="text" pInputText [(ngModel)]="title" inputId="title" fluid />
-    <label for="title">Title</label>
-</p-floatlabel>
-<p-floatlabel variant="on" class="mb-3">
-    <textarea rows="5" cols="30" pTextarea [(ngModel)]="announcement" inputId="ann" fluid></textarea>
-    <label for="ann">Announcement</label>
-</p-floatlabel>
+<form #announce="ngForm" (ngSubmit)="save(announce)">
+    <div class="formgrid mt-3">
 
-<div class="flex justify-content-between">
-    <p-button (click)="save()" icon="pi pi-check" label="Post Announcement" />
-    <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
-</div>
+        <p-floatlabel variant="on" class="mt-2 mb-3">
+            <input #aTitle="ngModel" type="text" pInputText [(ngModel)]="title" inputId="title" fluid name="title"
+                required />
+            <label for="title">Title</label>
+        </p-floatlabel>
+        @if (aTitle.invalid && (aTitle.touched || announce.submitted)) {
+        <p-message severity="error" size="small" variant="simple" class="block mt-0 mb-4 ml-1">
+            Title is required.</p-message>
+        }
+        <p-floatlabel variant="on" class="mb-3">
+            <textarea #message="ngModel" rows="5" cols="30" pTextarea [(ngModel)]="announcement" inputId="ann" fluid
+                name="message" required></textarea>
+            <label for="ann">Announcement</label>
+        </p-floatlabel>
+        @if (message.invalid && (message.touched || announce.submitted)) {
+        <p-message severity="error" size="small" variant="simple" class="block mb-5 ml-1">
+            Message is required.</p-message>
+        }
+    </div>
+    <input type="hidden" #company_id="" name="company" [(ngModel)]="company">
+    <input type="hidden" #userName="" name="author" [(ngModel)]="user">
+
+    <div class="flex justify-content-between">
+        <p-button type="submit" icon="pi pi-check" label="Post Announcement" />
+        <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
+    </div>
+</form>
