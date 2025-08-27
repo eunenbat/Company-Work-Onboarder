@@ -26,7 +26,7 @@ export class CreateTeam {
     private userService = inject(UserService);
     employees: Employees[] = [];
     selectedEmployees: Employees[] = [];
-    selectedCompany: Company | null = null;
+    companyId: number | null = null;
 
     // Team fields
     name: string = '';
@@ -38,7 +38,7 @@ export class CreateTeam {
     async ngOnInit() {
         // Subscribe to the selected company from UserService
         this.userService.selectedCompany.subscribe(async (company) => {
-            this.selectedCompany = company;
+            this.companyId = company?.id || null;
 
             if (company && company.id) {
                 await this.loadEmployees(company.id);
@@ -69,11 +69,11 @@ export class CreateTeam {
         });
     }
 
-    async save() {
-        if (!this.selectedCompany) {
-            alert('No company selected');
-            return;
-        }
+
+    save(form: any) {
+        console.log(form);
+
+        if (form.valid) {
 
         if (!this.name.trim()) {
             alert('Please enter a team name');
@@ -83,9 +83,12 @@ export class CreateTeam {
         const payload = {
             name: this.name,
             description: this.description,
-            users: this.selectedEmployees.map(emp => emp.id),
-            companyId: this.selectedCompany.id
+            companyId: this.companyId,
+            userIdList: this.selectedEmployees.map(emp => emp.id)
         };
+
+        // form.form.value.selectedEmployees.map(emp: any => emp.id)
+        // userIdList: this.selectedEmployees.map(emp => emp.id)
 
         this.http.post('http://localhost:8080/teams', payload).subscribe({
             next: (newTeam) => {
@@ -97,6 +100,9 @@ export class CreateTeam {
                 alert('Failed to create team');
             }
         });
+        } else {
+            return;
+        }
     }
 
     close() {

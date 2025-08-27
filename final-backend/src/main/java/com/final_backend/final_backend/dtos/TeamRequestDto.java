@@ -16,7 +16,6 @@ import java.util.List;
 public class TeamRequestDto {
     private String name;
     private String description;
-    private List<User> users; // this was changed
-    private Company company;
+    private List<Long> userIdList;
     private Long companyId;
 }

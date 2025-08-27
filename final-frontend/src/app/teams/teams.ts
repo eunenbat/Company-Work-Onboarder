@@ -41,12 +41,7 @@ export class Teams {
         this.userService.selectedCompany.subscribe(
             company => {
                 this.selectedCompany = company;
-                
-                this.http.get(`http://localhost:8080/teams/${this.selectedCompany?.id}`).subscribe(data => {
-                    console.log('got teams', data)
-                    this.teams = data as any[];
-                    this.loading = false;
-                });
+                this.loadTeams();
             }
         )
 
@@ -70,7 +65,7 @@ export class Teams {
         this.ref.onClose.subscribe((team: CreateTeam) => {
             if (team) {
                 console.log(team)
-                this.teams.push(team);
+                this.loadTeams()
                 this.messageService.add({ severity: 'secondary', summary: 'Team Created', detail: "test" });
             }
         });
@@ -79,5 +74,12 @@ export class Teams {
     viewProjects(team_id: number) {
         console.log(team_id)
         this.router.navigate(['/projects', team_id]);
+    }
+
+    loadTeams() {
+        this.http.get(`http://localhost:8080/teams/${this.selectedCompany?.id}`).subscribe(data => {
+            this.teams = data as any[];
+            this.loading = false;
+        });
     }
 }

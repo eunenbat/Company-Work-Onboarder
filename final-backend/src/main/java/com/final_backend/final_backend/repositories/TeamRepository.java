@@ -22,4 +22,5 @@ public interface TeamRepository extends JpaRepository<Team, Long> {
     List<Team> findTeamsByCompanyId(Long companyId);
 
     Optional<Team> findTeamById(Long teamId);
+    
 }

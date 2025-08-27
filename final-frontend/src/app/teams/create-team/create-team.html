@@ -10,46 +10,53 @@
     <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
 </div> -->
 
-<div class="mb-4">
-    <label for="teamName" class="block mb-2">Team Name</label>
-    <input 
-        type="text" 
-        id="teamName" 
-        [(ngModel)]="name" 
-        class="w-full p-2 border border-gray-300 rounded" 
-        placeholder="Enter team name" 
-        required 
-    />
-</div>
+<form #createTeam="ngForm" (ngSubmit)="save(createTeam)">
 
-<div class="mb-4">
-    <label for="teamDescription" class="block mb-2">Description (Optional)</label>
-    <textarea 
-        id="teamDescription" 
-        [(ngModel)]="description" 
-        class="w-full p-2 border border-gray-300 rounded" 
-        placeholder="Enter team description" 
-        rows="3"
-    ></textarea>
-</div>
+    <div class="mb-4">
+        <label for="teamName" class="block mb-2">Team Name</label>
+        <input
+            name="name"
+            type="text"
+            id="teamName"
+            [(ngModel)]="name"
+            class="w-full p-2 border border-gray-300 rounded"
+            placeholder="Enter team name"
+            required
+        />
+    </div>
 
-<div class="mb-5">
-    <label for="employees" class="block mb-2">Select Team Members</label>
-    <p-listbox 
-        inputId="employees" 
-        [options]="employees" 
-        [(ngModel)]="selectedEmployees" 
-        [multiple]="true" 
-        [checkmark]="true" 
-        optionLabel="name" 
-        class="w-full mb-4" 
-        [style]="{'min-height': '200px'}"
-    />
-    <small class="text-gray-600">Selected: {{selectedEmployees.length}} member(s)</small>
-</div>
+    <div class="mb-4">
+        <label for="teamDescription" class="block mb-2">Description (Optional)</label>
+        <textarea
+            name="description"
+            id="teamDescription"
+            [(ngModel)]="description"
+            class="w-full p-2 border border-gray-300 rounded"
+            placeholder="Enter team description"
+            rows="3"
+        ></textarea>
+    </div>
 
-<div class="flex justify-content-between">
-    <p-button (click)="save()" icon="pi pi-check" label="Create Team" [disabled]="!name.trim()" />
-    <p-button (click)="close()" icon="pi pi-times" label="Cancel" severity="secondary" />
-</div>
+    <div class="mb-5">
+        <label for="employees" class="block mb-2">Select Team Members</label>
+        <p-listbox
+            name="userIdList"
+            inputId="employees"
+            [options]="employees"
+            [(ngModel)]="selectedEmployees"
+            [multiple]="true"
+            [checkmark]="true"
+            optionLabel="name"
+            class="w-full mb-4"
+            [style]="{'min-height': '200px'}"
+        />
+        <small class="text-gray-600">Selected: {{selectedEmployees.length}} member(s)</small>
+    </div>
+
+    <div class="flex justify-content-between">
+        <input type="hidden" #company_id="" name="companyId" [(ngModel)]="companyId">
+        <p-button type="submit" icon="pi pi-check" label="Create Team" [disabled]="!name.trim()" />
+        <p-button (click)="close()" icon="pi pi-times" label="Cancel" severity="secondary" />
+    </div>
+</form>
 <!-- comment -->
