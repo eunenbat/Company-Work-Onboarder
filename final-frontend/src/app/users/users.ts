@@ -35,10 +35,7 @@ export class Users {
             company => {
                 this.selectedCompany = company;
                 
-                this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
-                    this.users = data as any[];
-                    this.loading = false;
-                });
+                this.loadUsers();
             }
         )
 
@@ -61,8 +58,15 @@ export class Users {
         this.ref.onClose.subscribe((user: CreateUser) => {
             if (user) {
                 console.log(user)
-                this.messageService.add({ severity: 'secondary', summary: 'User Created', detail: "test" });
+                this.messageService.add({ severity: 'secondary', summary: 'Complete', detail: "User successfully created" });
             }
+        });
+    }
+
+    loadUsers() {
+        this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
+            this.users = data as any[];
+            this.loading = false;
         });
     }
 }
