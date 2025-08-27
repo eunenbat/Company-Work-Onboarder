@@ -1,42 +1,94 @@
-<div class="formgrid grid mt-3">
-    <p-floatlabel variant="on" class="mb-3 col">
-        <input type="text" pInputText [(ngModel)]="first" inputId="text" fluid autofocus />
-        <label for="over_label">First Name</label>
-    </p-floatlabel>
-    <p-floatlabel variant="on" class="mb-3 col">
-        <input type="text" pInputText [(ngModel)]="last" inputId="text" fluid />
-        <label for="over_label">Last Name</label>
-    </p-floatlabel>
-</div>
+<form #createUser="ngForm" (ngSubmit)="save(createUser)">
+    <div class="formgrid grid mt-3">
+        <div class="mb-3 col">
+            <p-floatlabel variant="on">
+                <label for="over_label">First Name</label>
+                <input #first="ngModel" type="text" required pInputText [(ngModel)]="firstName" inputId="text" fluid
+                    autofocus name="firstName" />
+            </p-floatlabel>
+            @if (first.invalid && (first.touched || createUser.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                First name is required.</p-message>
+            }
+        </div>
+        <div class="mb-3 col">
+            <p-floatlabel variant="on">
+                <label for="over_label">Last Name</label>
+                <input #last="ngModel" type="text" required pInputText [(ngModel)]="lastName" inputId="text" fluid
+                    name="lastName" />
+            </p-floatlabel>
+            @if (last.invalid && (last.touched || createUser.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                Last name is required.</p-message>
+            }
+        </div>
+    </div>
 
-<div class="formgrid grid">
-    <p-floatlabel variant="on" class="mb-3 col">
-        <input type="email" pInputText [(ngModel)]="email" inputId="email" fluid />
-        <label for="over_label">Email</label>
-    </p-floatlabel>
-    <p-floatlabel variant="on" class="mb-3 col">
-        <p-inputmask mask="(999) 999-9999" [(ngModel)]="phone" inputId="phone" fluid />
-        <label for="over_label">Phone</label>
-    </p-floatlabel>
-</div>
+    <div class="formgrid grid">
+        <div class="mb-3 col">
+            <p-floatlabel variant="on">
+                <input #emailEl="ngModel" type="email" pInputText required [(ngModel)]="email" inputId="email" fluid
+                    name="email" />
+                <label for="over_label">Email</label>
+            </p-floatlabel>
+            @if (emailEl.invalid && (emailEl.touched || createUser.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                Email is required.</p-message>
+            }
+        </div>
+        <div class="mb-3 col">
+            <p-floatlabel variant="on">
+                <p-inputmask #phoneEl="ngModel" mask="(999) 999-9999" [(ngModel)]="phone" inputId="phone" fluid
+                    name="phone" />
+                <label for="over_label">Phone</label>
+            </p-floatlabel>
+            <!-- @if (last.invalid && (last.touched || createUser.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                Last name is required.</p-message>
+            } -->
+        </div>
+    </div>
 
-<div class="formgrid grid">
-    <p-floatlabel variant="on" class="mb-3 col">
-        <p-password [(ngModel)]="pass" inputId="pass" fluid [feedback]="true" [toggleMask]="true" />
-        <label for="pass">Password</label>
-    </p-floatlabel>
-    <p-floatlabel variant="on" class="mb-3 col">
-        <p-password [(ngModel)]="confirm_pass" inputId="pass2" fluid [feedback]="false" />
-        <label for="pass2">Confirm Password</label>
-    </p-floatlabel>
-</div>
+    <div class="formgrid grid">
+        <div class="mb-3 col">
+            <p-floatlabel variant="on">
+                <p-password #password="ngModel" [(ngModel)]="pass" required inputId="pass" fluid [feedback]="true" [toggleMask]="true"
+                    name="password" />
+                <label for="pass">Password</label>
+            </p-floatlabel>
+            @if (password.invalid && (password.touched || createUser.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                Password is required.</p-message>
+            }
+        </div>
+        <div class="mb-3 col">
+            <p-floatlabel variant="on">
+                <p-password #confirm="ngModel" [(ngModel)]="confirm_pass" required inputId="pass2" fluid [feedback]="false"
+                    name="confirm_pass"   [toggleMask]="true"/>
+                <label for="pass2">Confirm Password</label>
+            </p-floatlabel>
+            @if (confirm.invalid && (confirm.touched || createUser.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                Please confirm your password</p-message>
+            }
+            @if (confirm_pass != pass && confirm.dirty) {
+            <p-message severity="error" size="small" variant="simple" class="block mt-2 ml-1">
+                Passwords do not match</p-message>
+            }
+        </div>
+    </div>
 
-<div class="mb-3 flex align-items-center">
-    <label for="admin" class="mr-2">Is admin?</label>
-    <p-toggleswitch [(ngModel)]="isadmin" inputId="admin" />
-</div>
+    <div class="mb-3 flex align-items-center">
+        <label for="admin" class="mr-2">Is admin?</label>
+        <p-toggleswitch #admin="ngModel" [(ngModel)]="isadmin" inputId="admin" name="admin" />
+    </div>
 
-<div class="flex justify-content-between">
-    <p-button (click)="save()" icon="pi pi-check" label="Create User" />
-    <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
-</div>
+    <input type="hidden" #company_id="" name="companyId" [(ngModel)]="companyId">
+    <input type="hidden" #username="" name="username" [(ngModel)]="username">
+
+    <div class="flex justify-content-between">
+        <p-button type="submit" icon="pi pi-check" label="Create User" />
+        <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
+    </div>
+
+</form>

@@ -1,11 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MenubarModule } from 'primeng/menubar';
-import { MenuItem, MessageService } from 'primeng/api';
+import { MenuItem } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import User from '../models/user.model';
 import { UserService } from '../user.service';
-import { Router } from '@angular/router';
 import Company from '../models/company.model';
 import { ChipModule } from 'primeng/chip';
 
@@ -21,20 +20,15 @@ export class Header {
     user: User | null = null;
     company: Company | null = null;
 
-    constructor(
-        private messageService: MessageService,
-        private userService: UserService,
-        private router: Router
-    ) { 
-
-    }
+    constructor(private userService: UserService) { }
 
     buildMenu() {
         this.items = [
             {
                 label: 'Home',
                 icon: 'pi pi-home',
-                routerLink: '/'
+                routerLink: '/',
+                routerLinkActiveOptions: { exact: true }
             },
             {
                 label: 'Company',
