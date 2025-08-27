@@ -53,7 +53,6 @@ export class Login {
         return this.http.post(url, this.user)
             .subscribe({
                 next: (data) => {
-                    console.log('data', data);
                     this.formError = "";
                     this.userService.updateUser(data as User);
                     this.router.navigate(['/select-company']);

@@ -4,12 +4,10 @@
         <h2 class="line-height-1" style="margin: 15px 0;">A Final App</h2>
     </div>
 
-    <!-- TODO show if user logged in already -->
     @if(existingUser){
     <p-message severity="info" variant="outlined" styleClass="mb-8">You are already logged in</p-message>
     }
 
-    <!-- TODO hide if logged in already -->
     @if(!existingUser) {
     <p-card [style]="{ width: '25rem', overflow: 'hidden' }" class="mx-auto">
         <ng-template #header>

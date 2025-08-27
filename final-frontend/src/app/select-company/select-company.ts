@@ -64,16 +64,6 @@ export class SelectCompany {
             }
         })
 
-        // TODO user service instead, once completed
-        // this.requestService.request('http://localhost:8080/company/user/1')
-        //     .then(resp => resp.json())
-        //     .then(json => {
-        //         console.log('Backend responded with', json);
-        //     })
-        //     .catch(() => {
-        //         console.log('fire');
-        //     });
-
     }
 
 }

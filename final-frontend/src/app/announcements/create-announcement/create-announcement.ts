@@ -20,7 +20,7 @@ export class CreateAnnouncement {
     constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) { }
 
     save() {
-        // todo: save the data, then pass the data into the close method below to pass it back to parent, if needed
+        // TODO: save the data, then pass the data into the close method below to pass it back to parent, if needed
         let temp = "pie"
         this.ref.close(temp);
     }
