@@ -8,7 +8,7 @@
             <div class="ml-4 flex align-items-center">
                 {{user.firstName}}
                 @if (company) {
-                <p-chip class="ml-2" icon="pi pi-building" label="{{company.name}}" />
+                <p-chip class="ml-2 company" icon="pi pi-building" label="{{company.name}}" />
                 }
                 @if(user.admin) {
                 <p-chip class="ml-2 bg-red-900" label="Admin" />
