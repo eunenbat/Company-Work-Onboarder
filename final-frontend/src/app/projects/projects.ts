@@ -85,6 +85,7 @@ export class Projects {
         this.ref.onClose.subscribe((project: CreateEditProject) => {
             if (project) {
                 // console.log("onClose: " + project)
+                this.loadProjects();
                 this.messageService.add({ severity: 'secondary', summary: `Project ${project_id ? 'Updated' : 'Created'}`, detail: "test" });
             }
         });

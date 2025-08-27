@@ -43,8 +43,8 @@ public class TeamServiceImpl implements TeamService {
         team.setName(teamRequestDto.getName());
         team.setDescription(teamRequestDto.getDescription());
         team.setCompany(company);
-        // List<User> users = new ArrayList<>();
-        List<User> users = userRepository.findAllById(teamRequestDto.getUsers());
+         List<User> users = new ArrayList<>();
+//        List<User> users = userRepository.findAllById(teamRequestDto.getUsers());
         team.setUsers(users);
 
 
