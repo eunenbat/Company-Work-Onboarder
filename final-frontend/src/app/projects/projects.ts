@@ -39,10 +39,7 @@ export class Projects {
     ) {
         this.team_id = this.route.snapshot.params['id'];
         if (this.team_id) {
-            this.http.get<TeamProjects[]>(this.apiURL + "team/" + this.team_id).subscribe(data => {
-                this.teamProjects = data;
-                // console.log(this.teamProjects);
-            })
+            this.loadProjects()
         }
 
     }
@@ -91,5 +88,15 @@ export class Projects {
                 this.messageService.add({ severity: 'secondary', summary: `Project ${project_id ? 'Updated' : 'Created'}`, detail: "test" });
             }
         });
+    }
+    loadProjects() {
+        this.http.get<TeamProjects[]>(this.apiURL + "team/" + this.team_id).subscribe(data => {
+                this.teamProjects = data;
+                // console.log(this.teamProjects);
+            })
+        // this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
+        //     this.users = data as any[];
+        //     this.loading = false;
+        // });
     }
 }
