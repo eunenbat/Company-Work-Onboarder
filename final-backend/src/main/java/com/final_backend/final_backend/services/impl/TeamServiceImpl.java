@@ -1,4 +1,5 @@
 package com.final_backend.final_backend.services.impl;
+import com.final_backend.final_backend.exceptions.NotFoundException;
 import com.final_backend.final_backend.mappers.TeamMapper;
 import com.final_backend.final_backend.repositories.TeamRepository;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,8 @@ import com.final_backend.final_backend.dtos.TeamRequestDto;
 import com.final_backend.final_backend.dtos.TeamResponseDto;
 import com.final_backend.final_backend.entities.Team;
 import java.util.ArrayList;
+import java.util.Optional;
+
 import com.final_backend.final_backend.entities.User;
 
 @Service
@@ -38,4 +41,13 @@ public class TeamServiceImpl implements TeamService {
 
         return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
 	}
+
+    @Override
+    public TeamResponseDto findById(Long teamId) {
+        Optional<Team> team = teamRepository.findTeamById(teamId);
+        if (team.isEmpty()) {
+            throw new NotFoundException("team not found.");
+        }
+        return teamMapper.entityToDto(team.get());
+    }
 }
