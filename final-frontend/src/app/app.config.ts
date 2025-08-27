@@ -2,13 +2,10 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import Aura from '@primeuix/themes/aura';
-import Nora from '@primeuix/themes/nora'
-import Lara from '@primeuix/themes/lara'
-import Material from '@primeuix/themes/material'
 import { DialogService } from 'primeng/dynamicdialog';
 import { MessageService } from 'primeng/api'
 import { provideHttpClient } from '@angular/common/http';
+import StylePreset from './presets';
 
 import { routes } from './app.routes';
 
@@ -23,7 +20,7 @@ export const appConfig: ApplicationConfig = {
         provideRouter(routes),
         providePrimeNG({
             theme: {
-                preset: Aura,
+                preset: StylePreset,
                 options: {
                     // just to match with documentation. 
                     prefix: 'p',

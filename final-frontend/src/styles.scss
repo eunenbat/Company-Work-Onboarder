@@ -2,8 +2,9 @@
 // @import "~primeng/resources/themes/lara-light-blue/theme.css"; // Example theme
 // @import "~primeng/resources/primeng.min.css";
 
-body {
-    // margin: 0;
+::selection {
+    background-color: var(--p-primary-color);
+    color: var(--p-button-primary-color);
 }
 
 .container {

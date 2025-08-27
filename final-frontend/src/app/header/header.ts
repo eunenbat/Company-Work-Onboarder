@@ -7,11 +7,12 @@ import User from '../models/user.model';
 import { UserService } from '../user.service';
 import { Router } from '@angular/router';
 import Company from '../models/company.model';
+import { ChipModule } from 'primeng/chip';
 
 
 @Component({
     selector: 'app-header',
-    imports: [CommonModule, MenubarModule, Toast],
+    imports: [CommonModule, MenubarModule, Toast, ChipModule],
     templateUrl: './header.html',
     styleUrl: './header.scss'
 })
