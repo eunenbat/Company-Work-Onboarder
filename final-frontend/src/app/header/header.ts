@@ -27,7 +27,8 @@ export class Header {
             {
                 label: 'Home',
                 icon: 'pi pi-home',
-                routerLink: '/'
+                routerLink: '/',
+                routerLinkActiveOptions: { exact: true }
             },
             {
                 label: 'Company',
