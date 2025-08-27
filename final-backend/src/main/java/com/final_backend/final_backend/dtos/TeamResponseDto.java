@@ -18,5 +18,8 @@ public class TeamResponseDto {
     private String description;
 //    private List<Project> projects;
     private CompanyResponseDto company;
+//    TODO: TeamResponseDto should also send back number of projects per team
+    private int projectCount;
+
 //    private List<User> users;
 }
