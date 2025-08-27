@@ -43,7 +43,7 @@ export class Annoucements {
         this.ref = this.dialogService.open(CreateAnnouncement, {
             data: this.selectedCompany?.id,
             header: 'Create an announcement',
-            width: '50vw',
+            width: '400px',
             modal: true,
             // example
             breakpoints: {

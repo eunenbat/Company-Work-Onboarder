@@ -53,7 +53,7 @@ export class Users {
         this.ref = this.dialogService.open(CreateUser, {
             data: this.selectedCompany?.id,
             header: 'Create User',
-            width: '50vw',
+            width: '400px',
             modal: true,
             // example
             breakpoints: {

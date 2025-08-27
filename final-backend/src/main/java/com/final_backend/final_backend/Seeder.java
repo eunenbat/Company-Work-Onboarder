@@ -111,6 +111,81 @@ public class Seeder implements CommandLineRunner {
         user4.setStatus("INACTIVE");
         users.add(userRepository.save(user4));
 
+
+        // all for same company
+        // User 5
+        User user5 = new User();
+        user5.setUsername("batman");
+        user5.setPassword("pass");
+        user5.setFirstName("Bruce");
+        user5.setLastName("Wayne");
+        user5.setEmail("bruce@example.com");
+        user5.setPhone("555-0004-1111");
+        user5.setActive(true);
+        user5.setAdmin(false);
+        user5.setStatus("ACTIVE");
+        users.add(userRepository.save(user5));
+        
+        User user6 = new User();
+        user6.setUsername("static");
+        user6.setPassword("pass");
+        user6.setFirstName("Wayne");
+        user6.setLastName("Static");
+        user6.setEmail("wayne@example.com");
+        user6.setPhone("555-0004-1111");
+        user6.setActive(true);
+        user6.setAdmin(false);
+        user6.setStatus("ACTIVE");
+        users.add(userRepository.save(user6));
+        
+        User user7 = new User();
+        user7.setUsername("ohno");
+        user7.setPassword("pass");
+        user7.setFirstName("Johnny");
+        user7.setLastName("Rotten");
+        user7.setEmail("eleven@example.com");
+        user7.setPhone("555-0004-1111");
+        user7.setActive(true);
+        user7.setAdmin(false);
+        user7.setStatus("ACTIVE");
+        users.add(userRepository.save(user7));
+        
+        User user8 = new User();
+        user8.setUsername("martha420");
+        user8.setPassword("pass");
+        user8.setFirstName("Martha");
+        user8.setLastName("Stewart");
+        user8.setEmail("straightojail@example.com");
+        user8.setPhone("555-0004-1111");
+        user8.setActive(true);
+        user8.setAdmin(false);
+        user8.setStatus("ACTIVE");
+        users.add(userRepository.save(user8));
+        
+        User user9 = new User();
+        user9.setUsername("wurstnightmare");
+        user9.setPassword("pass");
+        user9.setFirstName("Gordon");
+        user9.setLastName("Ramsay");
+        user9.setEmail("kitchy@example.com");
+        user9.setPhone("555-0004-1111");
+        user9.setActive(true);
+        user9.setAdmin(false);
+        user9.setStatus("ACTIVE");
+        users.add(userRepository.save(user9));
+        
+         User user10 = new User();
+         user10.setUsername("spidey");
+         user10.setPassword("pass");
+         user10.setFirstName("Peter");
+         user10.setLastName("Parker");
+         user10.setEmail("webby@example.com");
+         user10.setPhone("555-0004-1111");
+         user10.setActive(true);
+         user10.setAdmin(false);
+         user10.setStatus("ACTIVE");
+         users.add(userRepository.save(user10));
+
         System.out.println("Created " + users.size() + " users");
         return users;
     }
@@ -172,6 +247,24 @@ public class Seeder implements CommandLineRunner {
         User user4 = users.get(3);
         user4.setCompanies(new ArrayList<>(List.of(companies.get(0)))); // just company 0
         userRepository.save(user4);
+
+
+        // Add remaining users to 5th company
+        User user5 = users.get(4);
+        user5.setCompanies(new ArrayList<>(List.of(companies.get(2))));
+        userRepository.save(user5);
+        User user6 = users.get(5);
+        user6.setCompanies(new ArrayList<>(List.of(companies.get(2))));
+        userRepository.save(user6);
+        User user7 = users.get(6);
+        user7.setCompanies(new ArrayList<>(List.of(companies.get(2))));
+        userRepository.save(user7);
+        User user8 = users.get(7);
+        user8.setCompanies(new ArrayList<>(List.of(companies.get(2))));
+        userRepository.save(user8);
+         User user9 = users.get(8);
+         user9.setCompanies(new ArrayList<>(List.of(companies.get(2))));
+         userRepository.save(user9);
 
         System.out.println("Assigned users to companies");
     }
