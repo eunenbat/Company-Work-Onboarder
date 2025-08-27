@@ -65,6 +65,7 @@ export class Header {
                 icon: 'pi pi-sign-out',
                 command: () => {
                     this.userService.updateUser(null);
+                    this.userService.updateCompany(null);
                     this.router.navigate(['/']);
                     this.messageService.add({ severity: "secondary", summary: "You have been logged out", detail: "bye" });
                 }
