@@ -10,6 +10,7 @@ export interface RequestOptions {
     url: string;
     method?: RequestMethod;
     headers?: { [key: string]: string };
+    body?: string;
 }
 
 @Injectable({
