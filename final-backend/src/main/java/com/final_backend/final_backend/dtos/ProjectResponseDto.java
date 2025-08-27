@@ -15,6 +15,7 @@ import java.util.List;
 @Getter
 @Setter
 public class ProjectResponseDto {
+    private Long id;
     private String name;
     private String description;
     private boolean active;

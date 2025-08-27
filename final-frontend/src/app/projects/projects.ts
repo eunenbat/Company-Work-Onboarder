@@ -11,10 +11,13 @@ import Company from '../models/company.model';
 import { HttpClient } from '@angular/common/http';
 
 interface TeamProjects {
+    id: number,
     description: string,
     name: string,
     active: boolean
 }
+
+
 
 @Component({
     selector: 'app-projects',
@@ -28,6 +31,7 @@ export class Projects {
     selectedCompany: Company | null = null;
     apiURL = "http://localhost:8080/projects/"
     teamProjects?: TeamProjects[];
+    teamProjectsMap: { [id: number]: TeamProjects } = {};
 
 
     constructor(
@@ -52,25 +56,24 @@ export class Projects {
 
     show(project_id?: number) {
         console.log(project_id)
+        const projectData =
+            project_id !== undefined ? this.teamProjectsMap[project_id] : {};
 
         this.ref = this.dialogService.open(CreateEditProject, {
             data: {
                 proj_id: project_id,
                 team_id: this.team_id,
-                ...(project_id !== undefined && this.teamProjects ? this.teamProjects[project_id] : {
-                    // name: String,
-                    // description: String,
-                    // team: String,
-                    // active: Boolean,
-                }),
-                // ...this.teamProjects
+                ...projectData
+                // ...(project_id !== undefined && this.teamProjects ? this.teamProjects[project_id] : {
+                //     // name: String,
+                //     // description: String,
+                //     // team: String,
+                //     // active: Boolean,
+                // }),
+
             },
 
-            // data: {
-            //     company_id: this.selectedCompany?.id,
-            //     team_id: this.team_id,
-            //     project_id: project_id ? project_id : null
-            // },
+
             header: `${project_id ? 'Edit Project ' + project_id : 'Create a Project'} for Team ${this.team_id}`,
             width: '50vw',
             modal: true,
@@ -92,12 +95,13 @@ export class Projects {
     }
     loadProjects() {
         this.http.get<TeamProjects[]>(this.apiURL + "team/" + this.team_id).subscribe(data => {
-                this.teamProjects = data;
-                // console.log(this.teamProjects);
-            })
-        // this.http.get(`http://localhost:8080/users/by-company/${this.selectedCompany?.id}`).subscribe(data => {
-        //     this.users = data as any[];
-        //     this.loading = false;
-        // });
+            this.teamProjects = data;
+            // console.log(this.teamProjects);
+            this.teamProjectsMap = {};
+            for (const project of this.teamProjects) {
+                this.teamProjectsMap[project.id] = project;
+            }
+        })
+
     }
 }

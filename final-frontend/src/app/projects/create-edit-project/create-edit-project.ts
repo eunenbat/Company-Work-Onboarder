@@ -59,6 +59,7 @@ export class CreateEditProject {
                             console.log('Response:', res);
                             // this.responseData = res;
                             temp = res;
+                            this.ref.close(res);
                         },
                         error: (err) => console.error('Error:', err)
                     });
@@ -69,6 +70,7 @@ export class CreateEditProject {
                             console.log('Response:', res);
                             // this.responseData = res;
                             temp = res;
+                            this.ref.close(res);
                         },
                         error: (err) => console.error('Error:', err)
                     });
