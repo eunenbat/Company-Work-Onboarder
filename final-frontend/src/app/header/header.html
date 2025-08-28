@@ -10,10 +10,12 @@
                 @if(user.admin) {
                 <p-chip class="ml-2 bg-red-900" label="Admin" />
                 }
-                @if (selectedCompany) {
+                @if(companies.length === 1 && selectedCompany) {
+                    <p-chip class="ml-2 company" icon="pi pi-building" label="{{selectedCompany.name}}" />
+                }
+                @else if (selectedCompany) {
                     <p-select [loading]="loading" [filter]="true" fil
                     terBy="name" [options]="companies"  [(ngModel)]="selectedCompany" optionLabel="name" placeholder="Select a Company" class="ml-2" />
-                <!-- <p-chip class="ml-2 company" icon="pi pi-building" label="{{selectedCompany.name}}" /> -->
                 }
 
             </div>

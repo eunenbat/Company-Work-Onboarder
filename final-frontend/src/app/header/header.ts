@@ -12,6 +12,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { SelectModule } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-header',
@@ -36,14 +37,14 @@ export class Header {
     set selectedCompany(value: Company | undefined) {
         if (value) {
             this.userService.updateCompany(value);
-            // this.router.navigate(['/announcements']);
+            this.router.navigate(['/announcements']);
         }
         else {
             this.userService.updateCompany(null);
         }
     }
 
-    constructor(private userService: UserService) { }
+    constructor(private userService: UserService, private router: Router) { }
 
     buildMenu() {
         this.items = [
@@ -89,20 +90,6 @@ export class Header {
     }
 
     ngOnInit() {
-        // this.userService.currentUser.subscribe(
-        //     user => {
-        //         this.user = user;
-        //         this.buildMenu();
-        //     }
-        // );
-
-        // this.userService.selectedCompany.subscribe(
-        //     company => {
-        //         this.company = company;
-        //         this.buildMenu();
-        //     }
-        // )
-
         this.userService.currentUser.subscribe(data => {
             this.user = data;
             if (this.user) {
@@ -111,13 +98,17 @@ export class Header {
                     this.http.get(`http://localhost:8080/company/user/${this.user.id}`)
                 ]).subscribe(([selectedCompany, userCompanyData]) => {
                     this.companies = userCompanyData as Company[];
+
+                    if(this.companies.length === 1) {
+                        console.log('company: ', this.companies[0])
+                        this._selectedCompany = this.companies[0]
+                        this.userService.updateCompany(this._selectedCompany)
+                        this.router.navigate(['/announcements']);
+                    }
                     this._selectedCompany = this.companies.find(item => item.id == selectedCompany?.id);
                     this.buildMenu();
                     this.loading = false
                 })
-                // this.http.get(`http://localhost:8080/company/user/${this.user.id}`).subscribe(data => {
-                //     this.companies = data as Company[];
-                // });
             }
         })
 
