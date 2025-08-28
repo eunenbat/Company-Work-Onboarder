@@ -48,6 +48,9 @@ public class TeamServiceImpl implements TeamService {
         List<User> users = new ArrayList<>();
         if (teamRequestDto.getUserIdList() != null && !teamRequestDto.getUserIdList().isEmpty()) {
             users = userRepository.findAllById(teamRequestDto.getUserIdList());
+            for (User user : users) {
+                user.getTeams().add(team);
+            }
         }
         team.setUsers(users);
         return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
