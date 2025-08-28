@@ -62,7 +62,7 @@ public class Seeder implements CommandLineRunner {
         // User 1 - Admin user
         User user1 = new User();
         user1.setUsername("admin");
-        user1.setPassword("admin123");
+        user1.setPassword("pass");
         user1.setFirstName("John");
         user1.setLastName("Administrator");
         user1.setEmail("admin@example.com");
@@ -75,7 +75,7 @@ public class Seeder implements CommandLineRunner {
         // User 2 - Regular user
         User user2 = new User();
         user2.setUsername("jdoe");
-        user2.setPassword("password123");
+        user2.setPassword("pass");
         user2.setFirstName("Jane");
         user2.setLastName("Doe");
         user2.setEmail("jane.doe@example.com");
@@ -88,7 +88,7 @@ public class Seeder implements CommandLineRunner {
         // User 3 - Regular user
         User user3 = new User();
         user3.setUsername("bsmith");
-        user3.setPassword("password123");
+        user3.setPassword("pass");
         user3.setFirstName("Bob");
         user3.setLastName("Smith");
         user3.setEmail("bob.smith@example.com");
@@ -101,7 +101,7 @@ public class Seeder implements CommandLineRunner {
         // User 4 - Inactive user
         User user4 = new User();
         user4.setUsername("awilson");
-        user4.setPassword("password123");
+        user4.setPassword("pass");
         user4.setFirstName("Alice");
         user4.setLastName("Wilson");
         user4.setEmail("alice.wilson@example.com");
