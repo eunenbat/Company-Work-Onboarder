@@ -67,6 +67,7 @@ public class UserServiceImpl implements UserService {
         newUser.setPassword(userRequestDto.getPassword());
         newUser.setActive(true);
         newUser.setAdmin(userRequestDto.isAdmin());
+        newUser.setPhone(userRequestDto.getPhone());
 //        Set default status
         String status = userRequestDto.getStatus();
         if (status == null || status.trim().isEmpty()) {

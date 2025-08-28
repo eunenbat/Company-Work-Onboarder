@@ -16,6 +16,7 @@ public class UserRequestDto {
     private String lastName;
     private String email;
     private String password;
+    private String phone;
     private boolean admin;
     private boolean active;
     private String status;
