@@ -17,3 +17,10 @@
         display: inherit;
     }
 }
+
+p-select {
+    width: 130px;
+    @media screen and (min-width: 576px) {
+        width: auto
+    }
+}

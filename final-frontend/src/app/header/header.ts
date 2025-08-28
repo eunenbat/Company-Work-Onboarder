@@ -55,7 +55,7 @@ export class Header {
             },
             {
                 label: 'Company',
-                visible: !!this.user,
+                visible: !!this.user && !this.selectedCompany,
                 icon: 'pi pi-building',
                 routerLink: '/select-company'
             },

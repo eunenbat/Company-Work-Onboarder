@@ -11,10 +11,10 @@
                 <p-chip class="ml-2 bg-red-900" label="Admin" />
                 }
                 @if (selectedCompany) {
-                <p-chip class="ml-2 company" icon="pi pi-building" label="{{selectedCompany.name}}" />
+                    <p-select [loading]="loading" [filter]="true" filterBy="name" [options]="companies"  [(ngModel)]="selectedCompany" optionLabel="name" placeholder="Select a Company" class="ml-2" />
+                <!-- <p-chip class="ml-2 company" icon="pi pi-building" label="{{selectedCompany.name}}" /> -->
                 }
 
-                <!-- <p-select [loading]="loading" [filter]="true" filterBy="name" [options]="companies"  [(ngModel)]="selectedCompany" optionLabel="name" placeholder="Select a Company" class="ml-2" style="width: 150px;" /> -->
             </div>
             }
         </ng-template>
