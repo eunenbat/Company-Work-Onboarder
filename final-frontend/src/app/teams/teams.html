@@ -16,7 +16,7 @@
 <div class="container-wide">
     <div class="team-listing">
 
-        <p-card *ngFor="let item of teams; let i = index" header="Simple Card" (click)="viewProjects(i)"
+        <p-card *ngFor="let item of teams; let i = index" header="Simple Card" (click)="viewProjects(item.id)"
             class="border-solid border-50">
             <ng-template #title>
                 <div class="flex justify-content-between text-400 text-sm">

@@ -13,6 +13,15 @@ import { inject } from '@angular/core';
 import { UserService } from '../user.service';
 import Company from '../models/company.model';
 
+// interface TeamId {
+//     id: number,
+//     name: string,
+//     description: string,
+//     projectCount: number,
+//     company: {},
+//     users: []
+// }
+
 @Component({
     selector: 'app-teams',
     imports: [Button, CardModule, CommonModule, DividerModule, ButtonModule],
@@ -79,7 +88,9 @@ export class Teams {
     loadTeams() {
         this.http.get(`http://localhost:8080/teams/${this.selectedCompany?.id}`).subscribe(data => {
             this.teams = data as any[];
+            console.log(this.teams)
             this.loading = false;
+      
         });
     }
 }
