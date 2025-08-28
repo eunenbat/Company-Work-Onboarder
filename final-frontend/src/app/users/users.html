@@ -23,20 +23,22 @@
 
     @if (!loading && users.length) {
     <div class="users-table">
-        <p-table #usersTable [value]="users" size="large" stripedRows sortField="name" [paginator]="true" [rows]="8"
+        <p-table #usersTable [value]="users" size="large" stripedRows sortField="name" [paginator]="users.length > 8" [rows]="8"
             [globalFilterFields]="['firstName', 'lastName', 'email', 'admin']">
-            <ng-template #caption>
-                <p-inputgroup>
-                    <p-inputgroup-addon>
-                        <i class="pi pi-search"></i>
-                    </p-inputgroup-addon>
-                    <input pInputText (input)="usersTable.filterGlobal($event.target.value, 'contains')"
-                        placeholder="Search" type="text" />
-                    <p-inputgroup-addon>
-                        <p-button icon="pi pi-times" severity="secondary" variant="text" (click)="clear(usersTable)" />
-                    </p-inputgroup-addon>
-                </p-inputgroup>
-            </ng-template>
+            @if(users.length > 5) {
+                <ng-template #caption>
+                    <p-inputgroup>
+                        <p-inputgroup-addon>
+                            <i class="pi pi-search"></i>
+                        </p-inputgroup-addon>
+                        <input pInputText (input)="usersTable.filterGlobal($event.target.value, 'contains')"
+                            placeholder="Search" type="text" [value]="searchValue" />
+                        <!-- <p-inputgroup-addon>
+                            <p-button icon="pi pi-times" severity="secondary" variant="text" (click)="clear(usersTable)" />
+                        </p-inputgroup-addon> -->
+                    </p-inputgroup>
+                </ng-template>
+            }
             <ng-template #header>
                 <tr>
                     <th pSortableColumn="name">Name <p-columnFilter type="text" field="name" display="menu"
