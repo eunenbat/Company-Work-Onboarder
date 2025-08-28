@@ -37,7 +37,7 @@ export class Header {
     set selectedCompany(value: Company | undefined) {
         if (value) {
             this.userService.updateCompany(value);
-            this.router.navigate(['/announcements']);
+            // this.router.navigate(['/announcements']);
         }
         else {
             this.userService.updateCompany(null);
@@ -99,12 +99,12 @@ export class Header {
                 ]).subscribe(([selectedCompany, userCompanyData]) => {
                     this.companies = userCompanyData as Company[];
 
-                    if(this.companies.length === 1) {
-                        console.log('company: ', this.companies[0])
-                        this._selectedCompany = this.companies[0]
-                        this.userService.updateCompany(this._selectedCompany)
-                        this.router.navigate(['/announcements']);
-                    }
+                    // if(this.companies.length === 1) {
+                    //     console.log('company: ', this.companies[0])
+                    //     this._selectedCompany = this.companies[0]
+                    //     this.userService.updateCompany(this._selectedCompany)
+                    //     this.router.navigate(['/announcements']);
+                    // }
                     this._selectedCompany = this.companies.find(item => item.id == selectedCompany?.id);
                     this.buildMenu();
                     this.loading = false
