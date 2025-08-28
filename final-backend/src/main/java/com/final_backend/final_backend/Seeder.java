@@ -69,7 +69,7 @@ public class Seeder implements CommandLineRunner {
         user1.setPhone("555-0001");
         user1.setActive(true);
         user1.setAdmin(true);
-        user1.setStatus("ACTIVE");
+        user1.setStatus("JOINED");
         users.add(userRepository.save(user1));
 
         // User 2 - Regular user
@@ -82,7 +82,7 @@ public class Seeder implements CommandLineRunner {
         user2.setPhone("555-0002");
         user2.setActive(true);
         user2.setAdmin(false);
-        user2.setStatus("ACTIVE");
+        user2.setStatus("JOINED");
         users.add(userRepository.save(user2));
 
         // User 3 - Regular user
@@ -95,7 +95,7 @@ public class Seeder implements CommandLineRunner {
         user3.setPhone("555-0003");
         user3.setActive(true);
         user3.setAdmin(false);
-        user3.setStatus("ACTIVE");
+        user3.setStatus("JOINED");
         users.add(userRepository.save(user3));
 
         // User 4 - Inactive user
@@ -108,7 +108,7 @@ public class Seeder implements CommandLineRunner {
         user4.setPhone("555-0004");
         user4.setActive(false);
         user4.setAdmin(false);
-        user4.setStatus("INACTIVE");
+        user4.setStatus("JOINED");
         users.add(userRepository.save(user4));
 
 
@@ -123,7 +123,7 @@ public class Seeder implements CommandLineRunner {
         user5.setPhone("555-0004-1111");
         user5.setActive(true);
         user5.setAdmin(false);
-        user5.setStatus("ACTIVE");
+        user5.setStatus("JOINED");
         users.add(userRepository.save(user5));
         
         User user6 = new User();
@@ -135,7 +135,7 @@ public class Seeder implements CommandLineRunner {
         user6.setPhone("555-0004-1111");
         user6.setActive(true);
         user6.setAdmin(false);
-        user6.setStatus("ACTIVE");
+        user6.setStatus("JOINED");
         users.add(userRepository.save(user6));
         
         User user7 = new User();
@@ -147,7 +147,7 @@ public class Seeder implements CommandLineRunner {
         user7.setPhone("555-0004-1111");
         user7.setActive(true);
         user7.setAdmin(false);
-        user7.setStatus("ACTIVE");
+        user7.setStatus("JOINED");
         users.add(userRepository.save(user7));
         
         User user8 = new User();
@@ -159,7 +159,7 @@ public class Seeder implements CommandLineRunner {
         user8.setPhone("555-0004-1111");
         user8.setActive(true);
         user8.setAdmin(false);
-        user8.setStatus("ACTIVE");
+        user8.setStatus("JOINED");
         users.add(userRepository.save(user8));
         
         User user9 = new User();
@@ -171,7 +171,7 @@ public class Seeder implements CommandLineRunner {
         user9.setPhone("555-0004-1111");
         user9.setActive(true);
         user9.setAdmin(false);
-        user9.setStatus("ACTIVE");
+        user9.setStatus("JOINED");
         users.add(userRepository.save(user9));
         
          User user10 = new User();
@@ -183,7 +183,7 @@ public class Seeder implements CommandLineRunner {
          user10.setPhone("555-0004-1111");
          user10.setActive(true);
          user10.setAdmin(false);
-         user10.setStatus("ACTIVE");
+         user10.setStatus("JOINED");
          users.add(userRepository.save(user10));
 
         System.out.println("Created " + users.size() + " users");
