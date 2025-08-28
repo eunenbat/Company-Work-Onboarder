@@ -23,7 +23,7 @@
 
     @if (!loading && users.length) {
     <div class="users-table">
-        <p-table #usersTable [value]="users" size="large" stripedRows sortField="name" [paginator]="users.length > 5" [rows]="8"
+        <p-table #usersTable [value]="users" size="large" stripedRows sortField="name" [paginator]="users.length > 8" [rows]="8"
             [globalFilterFields]="['firstName', 'lastName', 'email', 'admin']">
             @if(users.length > 5) {
                 <ng-template #caption>
