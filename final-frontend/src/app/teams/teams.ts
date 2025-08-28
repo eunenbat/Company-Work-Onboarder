@@ -13,15 +13,6 @@ import { inject } from '@angular/core';
 import { UserService } from '../user.service';
 import Company from '../models/company.model';
 
-// interface TeamId {
-//     id: number,
-//     name: string,
-//     description: string,
-//     projectCount: number,
-//     company: {},
-//     users: []
-// }
-
 @Component({
     selector: 'app-teams',
     imports: [Button, CardModule, CommonModule, DividerModule, ButtonModule],
@@ -60,10 +51,8 @@ export class Teams {
         this.ref = this.dialogService.open(CreateTeam, {
             data: { companyId: this.selectedCompany?.id},
             header: 'Create a new Team',
-            width: '50vw',
+            width: '500px',
             modal: true,
-            // height: '500px',
-            // example
             breakpoints: {
                 '960px': '75vw',
                 '640px': '90vw'
@@ -73,8 +62,6 @@ export class Teams {
         // this closes the dialog when data come back
         this.ref.onClose.subscribe((team: CreateTeam) => {
             if (team) {
-                console.log(team)
-                // this.teams.push(team);
                 this.loadTeams()
                 this.messageService.add({ severity: 'secondary', summary: 'Team Created', detail: "test" });
             }
@@ -89,7 +76,6 @@ export class Teams {
     loadTeams() {
         this.http.get(`http://localhost:8080/teams/${this.selectedCompany?.id}`).subscribe(data => {
             this.teams = data as any[];
-            console.log(this.teams)
             this.loading = false;
       
         });

@@ -3,10 +3,11 @@ import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Button } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
 import { ListboxModule } from 'primeng/listbox';
-import { RequestService } from '../../request.service';
 import { UserService } from '../../user.service';
-import Company from '../../models/company.model';
 import { HttpClient } from '@angular/common/http';
+import { InputTextModule } from 'primeng/inputtext';
+import { FloatLabelModule } from 'primeng/floatlabel';
+import { TextareaModule } from 'primeng/textarea';
 
 
 
@@ -17,7 +18,7 @@ interface Employees {
 
 @Component({
     selector: 'app-create-team',
-    imports: [Button, FormsModule, ListboxModule],
+    imports: [Button, FormsModule, ListboxModule, InputTextModule, FloatLabelModule, TextareaModule],
     templateUrl: './create-team.html',
     styleUrl: './create-team.scss'
 })

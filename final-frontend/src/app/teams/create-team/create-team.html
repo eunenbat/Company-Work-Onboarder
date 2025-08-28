@@ -13,28 +13,32 @@
 <form #createTeam="ngForm" (ngSubmit)="save(createTeam)">
 
     <div class="mb-4">
-        <label for="teamName" class="block mb-2">Team Name</label>
-        <input
-            name="name"
-            type="text"
-            id="teamName"
-            [(ngModel)]="name"
-            class="w-full p-2 border border-gray-300 rounded"
-            placeholder="Enter team name"
-            required
-        />
+        <p-floatlabel variant="on" class="mt-2 mb-3">
+            <label for="teamName" class="block mb-2">Team Name</label>
+            <input
+                name="name"
+                type="text"
+                id="teamName"
+                [(ngModel)]="name"
+                class="w-full"
+                required
+                pInputText
+            />
+        </p-floatlabel>
     </div>
 
     <div class="mb-4">
-        <label for="teamDescription" class="block mb-2">Description (Optional)</label>
-        <textarea
-            name="description"
-            id="teamDescription"
-            [(ngModel)]="description"
-            class="w-full p-2 border border-gray-300 rounded"
-            placeholder="Enter team description"
-            rows="3"
-        ></textarea>
+        <p-floatlabel variant="on" class="mt-2 mb-3">
+            <label for="teamDescription" class="block mb-2">Description (Optional)</label>
+            <textarea
+                pTextarea
+                name="description"
+                id="teamDescription"
+                [(ngModel)]="description"
+                class="w-full p-2"
+                rows="3"
+            ></textarea>
+        </p-floatlabel>
     </div>
 
     <div class="mb-5">
@@ -48,7 +52,6 @@
             [checkmark]="true"
             optionLabel="name"
             class="w-full mb-4"
-            [style]="{'min-height': '200px'}"
         />
         <small class="text-gray-600">Selected: {{selectedEmployees.length}} member(s)</small>
     </div>
