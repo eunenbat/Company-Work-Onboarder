@@ -15,6 +15,8 @@ public interface AnnouncementRepository extends JpaRepository<Announcement, Long
 
 //    find all announcements by company
     List<Announcement> findByCompanyId(Long companyId);
+    //    find all announcements by company
+    List<Announcement> findByCompanyIdOrderByDateDesc(Long companyId);
 
 
 //    find all announcements by a user
