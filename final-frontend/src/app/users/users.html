@@ -32,10 +32,10 @@
                             <i class="pi pi-search"></i>
                         </p-inputgroup-addon>
                         <input pInputText (input)="usersTable.filterGlobal($event.target.value, 'contains')"
-                            placeholder="Search" type="text" />
-                        <p-inputgroup-addon>
+                            placeholder="Search" type="text" [value]="searchValue" />
+                        <!-- <p-inputgroup-addon>
                             <p-button icon="pi pi-times" severity="secondary" variant="text" (click)="clear(usersTable)" />
-                        </p-inputgroup-addon>
+                        </p-inputgroup-addon> -->
                     </p-inputgroup>
                 </ng-template>
             }

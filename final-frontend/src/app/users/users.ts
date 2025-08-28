@@ -12,10 +12,11 @@ import { MessageModule } from 'primeng/message';
 import Company from '../models/company.model';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { FormsModule } from "@angular/forms";
 
 @Component({
     selector: 'app-users',
-    imports: [Button, InputGroupModule,InputGroupAddonModule, TableModule, ChipModule, MessageModule],
+    imports: [Button, InputGroupModule, InputGroupAddonModule, TableModule, ChipModule, MessageModule, FormsModule],
     templateUrl: './users.html',
     styleUrl: './users.scss'
 })
@@ -27,7 +28,7 @@ export class Users {
     selectedCompany: Company | null = null;
     loading: boolean = true;
     users: any[] = []; // i know. i know.
-    searchValue: string | undefined;
+    searchValue: string = "";
 
     // TODO: implement a copy to clipboard might be nice for the email:     npm install @angular/cdk
 
@@ -45,8 +46,8 @@ export class Users {
     }
 
     clear(table: Table) {
-        table.clear();
         this.searchValue = ''
+        table.clear();
     }
     
     show() {
