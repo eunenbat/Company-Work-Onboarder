@@ -50,11 +50,12 @@ public class TeamServiceImpl implements TeamService {
             users = userRepository.findAllById(teamRequestDto.getUserIdList());
         }
         team.setUsers(users);
-        Team savedTeam = teamRepository.saveAndFlush(team);
-        TeamResponseDto teamDto = teamMapper.entityToDto(savedTeam);
-        teamDto.setUsers(userMapper.entitiesToDtos(savedTeam.getUsers()));
-
-        return teamDto;
+        return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
+//        Team savedTeam = teamRepository.saveAndFlush(team);
+//        TeamResponseDto teamDto = teamMapper.entityToDto(savedTeam);
+//        teamDto.setUsers(userMapper.entitiesToDtos(savedTeam.getUsers()));
+//
+//        return teamDto;
 	}
 
     @Override
