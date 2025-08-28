@@ -37,7 +37,9 @@ public class UserServiceImpl implements UserService {
         if (optionalUser.isEmpty()) {
 			throw new NotFoundException("User not found.");
 		}
-        return userMapper.entityToDto(optionalUser.get());
+        User user = optionalUser.get();
+        user.setStatus("JOINED");
+        return userMapper.entityToDto(userRepository.saveAndFlush(user));
 	}
 
     @Override
