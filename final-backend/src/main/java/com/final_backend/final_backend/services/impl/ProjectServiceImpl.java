@@ -63,5 +63,5 @@ public class ProjectServiceImpl implements ProjectService {
 
 		return projectMapper.entityToDto(projectRepository.saveAndFlush(project));
 	}
-    
+
 }

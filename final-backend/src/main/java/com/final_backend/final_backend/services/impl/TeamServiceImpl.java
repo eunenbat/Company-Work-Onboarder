@@ -1,6 +1,7 @@
 package com.final_backend.final_backend.services.impl;
 import com.final_backend.final_backend.exceptions.NotFoundException;
 import com.final_backend.final_backend.mappers.TeamMapper;
+import com.final_backend.final_backend.mappers.UserMapper;
 import com.final_backend.final_backend.repositories.CompanyRepository;
 import com.final_backend.final_backend.repositories.TeamRepository;
 import com.final_backend.final_backend.repositories.UserRepository;
@@ -29,6 +30,7 @@ public class TeamServiceImpl implements TeamService {
     private final TeamMapper teamMapper;
     private final CompanyRepository companyRepository;
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     @Override
     public List<TeamResponseDto> getTeamsByCompanyId(Long companyId) {
@@ -48,8 +50,11 @@ public class TeamServiceImpl implements TeamService {
             users = userRepository.findAllById(teamRequestDto.getUserIdList());
         }
         team.setUsers(users);
+        Team savedTeam = teamRepository.saveAndFlush(team);
+        TeamResponseDto teamDto = teamMapper.entityToDto(savedTeam);
+        teamDto.setUsers(userMapper.entitiesToDtos(savedTeam.getUsers()));
 
-        return teamMapper.entityToDto(teamRepository.saveAndFlush(team));
+        return teamDto;
 	}
 
     @Override

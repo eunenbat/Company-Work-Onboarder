@@ -28,6 +28,7 @@ interface TeamProjects {
 export class Projects {
     ref: DynamicDialogRef | undefined;
     team_id = 0;
+    team_name = '';
     selectedCompany: Company | null = null;
     apiURL = "http://localhost:8080/projects/"
     teamProjects?: TeamProjects[];
@@ -45,6 +46,7 @@ export class Projects {
         if (this.team_id) {
             this.loadProjects()
         }
+        
 
     }
 
@@ -52,6 +54,14 @@ export class Projects {
         this.userService.selectedCompany.subscribe(
             company => this.selectedCompany = company
         )
+        interface TeamResponse {
+            name: string;
+        }
+
+        this.http.get<TeamResponse>(`http://localhost:8080/teams/team/${this.team_id}`).subscribe(data => {
+            this.team_name = data.name;
+            // console.log(this.team_name);
+        })
     }
 
     show(project_id?: number) {

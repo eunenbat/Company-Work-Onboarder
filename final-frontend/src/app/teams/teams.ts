@@ -74,10 +74,11 @@ export class Teams {
         this.ref.onClose.subscribe((team: CreateTeam) => {
             if (team) {
                 console.log(team)
-                this.loadTeams()
+                this.teams.push(team);
+                // this.loadTeams()
                 this.messageService.add({ severity: 'secondary', summary: 'Team Created', detail: "test" });
             }
-        });
+        })
     }
 
     viewProjects(team_id: number) {

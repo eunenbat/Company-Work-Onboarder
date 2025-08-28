@@ -33,6 +33,11 @@ public class TeamController {
     private final TeamService teamService;
     private final ProjectService projectService;
 
+    @GetMapping("/team/{teamId}")
+    public TeamResponseDto getTeamById(@PathVariable Long teamId) {
+        return teamService.findById(teamId);
+    }
+
     @GetMapping("/{teamId}/projects")
     public List<ProjectResponseDto> getProjectsByTeamId(@PathVariable Long teamId) {
         return projectService.getAllProjectsByTeamId(teamId);
