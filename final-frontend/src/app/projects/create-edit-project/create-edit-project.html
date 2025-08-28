@@ -1,43 +1,30 @@
-<form
-  class="create-edit-form"
-  [formGroup]="form"
-  (ngSubmit)="save()"
->
-  <p-floatlabel variant="on" class="mt-3 mb-2">
-    <input pInputText formControlName="name" id="name" required/>
-    <label for="name">Name</label>
-    
-  </p-floatlabel>
-  <p-message class="p-error" severity="error" size="small" variant="simple" class="block mb-3 ml-1" *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
-      Name is required
+<form class="create-edit-form" [formGroup]="form" (ngSubmit)="save()">
+    <p-floatlabel variant="on" class="mt-3 mb-2">
+        <input pInputText formControlName="name" id="name" fluid required />
+        <label for="name">Name</label>
+    </p-floatlabel>
+    <p-message class="p-error" severity="error" variant="simple" class="block mb-3 ml-1"
+        *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
+        Name is required
     </p-message>
 
-  <p-floatlabel variant="on" class="mb-2">
-    <textarea
-        formControlName="description" id="description"
-      rows="5"
-      cols="30"
-      pInputText
-      inputId="description"
-      fluid
-      required
-    ></textarea>
-    <label for="description">Description</label>
-    
-  </p-floatlabel>
-  <p-message class="p-error" severity="error" size="small" variant="simple" class="block mb-3 ml-1" *ngIf="form.controls['description'].touched && form.controls['description'].invalid">
-      Description is required
+    <p-floatlabel variant="on" class="mb-2">
+        <textarea formControlName="description" id="description" rows="5" cols="30" pInputText inputId="description"
+            fluid required></textarea>
+        <label for="description">Description</label>
+
+    </p-floatlabel>
+    <p-message class="p-error" severity="error" size="small" variant="simple" class="block mb-3 ml-1"
+        *ngIf="form.controls['description'].touched && form.controls['description'].invalid">
+        Description is required
     </p-message>
 
-  <span class="mb-3">Active: <p-checkbox [binary]="true" formControlName="active"/></span>
-  <div class="flex justify-content-between">
-    <p-button
-      (click)="save()"
-      icon="pi pi-check"
-      [label]="receivedData.proj_id ? 'Update Project' : 'Save Project'"
-    />
-    <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
-  </div>
+    <span class="mb-3">Active: <p-checkbox [binary]="true" formControlName="active" /></span>
+    <div class="flex justify-content-between">
+        <p-button (click)="save()" icon="pi pi-check"
+            [label]="receivedData.proj_id ? 'Update Project' : 'Save Project'" />
+        <p-button (click)="close()" icon="pi pi-times" label="Cancel" />
+    </div>
 </form>
 
 

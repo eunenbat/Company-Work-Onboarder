@@ -34,7 +34,12 @@ export class Annoucements {
             company => {
                 this.selectedCompany = company;
                 // get announcements on load of component
-                this.loadAnnouncements()
+                if (company) {
+                    this.loadAnnouncements()
+                }
+                else {
+                    this.announcements = [];
+                }
             }
         )
     }

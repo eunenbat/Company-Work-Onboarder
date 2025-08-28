@@ -46,8 +46,6 @@ export class Projects {
         if (this.team_id) {
             this.loadProjects()
         }
-        
-
     }
 
     ngOnInit() {
@@ -65,7 +63,7 @@ export class Projects {
     }
 
     show(project_id?: number) {
-        console.log(project_id)
+        // console.log(project_id)
         const projectData =
             project_id !== undefined ? this.teamProjectsMap[project_id] : {};
 
@@ -85,9 +83,8 @@ export class Projects {
 
 
             header: `${project_id ? 'Edit Project ' + project_id : 'Create a Project'} for Team ${this.team_id}`,
-            width: '50vw',
+            width: '500px',
             modal: true,
-            // example
             breakpoints: {
                 '960px': '75vw',
                 '640px': '90vw'
@@ -99,7 +96,11 @@ export class Projects {
             if (project) {
                 // console.log("onClose: " + project)
                 this.loadProjects();
-                this.messageService.add({ severity: 'secondary', summary: `Project ${project_id ? 'Updated' : 'Created'}`, detail: "test" });
+                this.messageService.add({ 
+                    severity: 'success', 
+                    summary: "Success", 
+                    detail: `Project ${project_id ? 'Updated' : 'Created'}`
+                });
             }
         });
     }

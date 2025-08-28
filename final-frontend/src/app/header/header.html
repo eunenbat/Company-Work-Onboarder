@@ -11,7 +11,8 @@
                 <p-chip class="ml-2 bg-red-900" label="Admin" />
                 }
                 @if (selectedCompany) {
-                    <p-select [loading]="loading" [filter]="true" filterBy="name" [options]="companies"  [(ngModel)]="selectedCompany" optionLabel="name" placeholder="Select a Company" class="ml-2" />
+                    <p-select [loading]="loading" [filter]="true" fil
+                    terBy="name" [options]="companies"  [(ngModel)]="selectedCompany" optionLabel="name" placeholder="Select a Company" class="ml-2" />
                 <!-- <p-chip class="ml-2 company" icon="pi pi-building" label="{{selectedCompany.name}}" /> -->
                 }
 
@@ -21,6 +22,6 @@
     </p-menubar>
 
 
-    <p-toast />
+    <p-toast position="bottom-center" />
 
 </header>

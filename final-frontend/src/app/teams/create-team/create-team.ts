@@ -51,12 +51,10 @@ export class CreateTeam {
     private loadEmployees(companyId: number) {
         this.http.get(`http://localhost:8080/users/by-company/${companyId}`).subscribe({
             next: (data: any) => {
-                console.log('Employee data received:', data); // Debug log
                 this.employees = data.map((user: any) => ({
                     id: user.id,
                     name: `${user.firstName} ${user.lastName}`
                 }));
-                console.log('Mapped employees:', this.employees); // Debug log
             },
             error: (err) => {
                 console.error('Failed to load employees', err);

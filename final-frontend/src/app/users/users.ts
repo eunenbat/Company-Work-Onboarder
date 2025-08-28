@@ -22,6 +22,8 @@ import { FormsModule } from "@angular/forms";
 })
 export class Users {
 
+    public userOffset: number = 0;
+
     private http = inject(HttpClient);
     public UserService = inject(UserService)
     ref: DynamicDialogRef | undefined;
@@ -38,11 +40,20 @@ export class Users {
         this.userService.selectedCompany.subscribe(
             company => {
                 this.selectedCompany = company;
+                this.userOffset = 0;
                 
-                this.loadUsers();
+                if (company) {
+                    this.loadUsers();
+                } else {
+                    this.users = [];
+                }
             }
         )
 
+    }
+
+    pageChange(event: {first: number, rows: number}) {
+        this.userOffset = event.first;
     }
 
     clear(table: Table) {

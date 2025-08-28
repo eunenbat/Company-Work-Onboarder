@@ -49,6 +49,10 @@ export class CreateUser {
     }
 
     save(form: any) {
+        if (this.pass != this.confirm_pass) {
+            return;
+        }
+        
         const headers = new HttpHeaders({
             'Content-Type': 'application/json',
         });

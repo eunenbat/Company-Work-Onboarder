@@ -72,15 +72,12 @@ export class CreateEditProject {
 
         // todo: save the data, then pass the data into the close method below to pass it back to parent, if needed
         // let temp = "pie"
-        let temp;
         if (this.form.valid) {
             if (!this.receivedData.proj_id) {
                 return this.http.post(this.apiURL, this.form.value)
                     .subscribe({
                         next: (res) => {
                             console.log('Response:', res);
-                            
-                            temp = res;
                             this.ref.close(res);
                         },
                         error: (err) => console.error('Error:', err)
@@ -89,9 +86,7 @@ export class CreateEditProject {
                 return this.http.patch(this.apiURL + '/' + this.receivedData.proj_id, this.form.value)
                     .subscribe({
                         next: (res) => {
-                            console.log('Response:', res);
-                            
-                            temp = res;
+                            // console.log('Response:', res);
                             this.ref.close(res);
                         },
                         error: (err) => console.error('Error:', err)

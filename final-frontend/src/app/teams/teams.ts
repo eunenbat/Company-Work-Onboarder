@@ -41,7 +41,11 @@ export class Teams {
         this.userService.selectedCompany.subscribe(
             company => {
                 this.selectedCompany = company;
-                this.loadTeams();
+                if (company) {
+                    this.loadTeams();
+                } else {
+                    this.teams = [];
+                }
             }
         )
 
@@ -63,7 +67,10 @@ export class Teams {
         this.ref.onClose.subscribe((team: CreateTeam) => {
             if (team) {
                 this.loadTeams()
-                this.messageService.add({ severity: 'secondary', summary: 'Team Created', detail: "test" });
+                this.messageService.add({ 
+                    severity: 'success', 
+                    summary: 'Success', 
+                    detail: "Team Created" });
             }
         })
     }

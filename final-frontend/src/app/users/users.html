@@ -24,7 +24,7 @@
     @if (!loading && users.length) {
     <div class="users-table">
         <p-table #usersTable [value]="users" size="large" stripedRows sortField="name" [paginator]="users.length > 8" [rows]="8"
-            [globalFilterFields]="['firstName', 'lastName', 'email', 'admin']">
+            [globalFilterFields]="['firstName', 'lastName', 'email', 'admin']" [first]="userOffset" (onPage)="pageChange($event)">
             @if(users.length > 5) {
                 <ng-template #caption>
                     <p-inputgroup>
